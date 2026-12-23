@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>二 声现象 · 八年级物理</title>
+<style>/* 配色沿用小学教材模板：每块一个色相 --mh，浅底 --mt、中边 --mb、深字 --mc 三档同色 */
+:root{color-scheme:light;--hot:#f2600c;--hotsoft:#fff1e6;--ink:#1e2838;--mute:#525f74;--line:#d5dfec;--ok:#1c7844;--oksoft:#e4f8ec;--bad:#b3261e;--fb:#1f6fd0;--fbs:#e3effd;
+--num:"DIN Alternate","Bahnschrift","Avenir Next","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body,.hue,.secs button,.steps button,#box,.lv button,.key,.trap,.think,.life,.card,.opt i,.books>*>*{--mc:hsl(var(--mh) 66% 35%);--mt:hsl(var(--mh) 82% 95%);--mb:hsl(var(--mh) 62% 78%);--main:var(--mc);--deep:var(--mc);--soft:var(--mt);--fill:linear-gradient(180deg,hsl(var(--mh) 72% 44%),hsl(var(--mh) 70% 36%));--on:#fff}
+body [data-k=lab],#box[data-k=lab],#box[data-k=exam],#box .lv button:nth-child(2){--mc:hsl(calc(var(--mh) - 4) 88% 32%);--fill:linear-gradient(180deg,#ffb84a,#ff9a1f);--on:#3d1f00}
+body{--mh:205}[data-s=s1]{--mh:205}[data-s=s2]{--mh:165}[data-s=s3]{--mh:22}[data-s=s4]{--mh:258}[data-s=exam]{--mh:42}[data-s=wrong]{--mh:12}
+[data-k=lab]{--mh:28;--h2:48}[data-k=read]{--mh:205;--h2:252}[data-k=guide]{--mh:262;--h2:205}[data-k=quiz]{--mh:150;--h2:195}[data-k=exam]{--mh:42;--h2:22}[data-k=wrong]{--mh:16;--h2:42}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 620px at 88% 420px,hsl(var(--mh) 90% 86%),transparent 70%),radial-gradient(800px 620px at 4% 820px,hsl(calc(var(--mh) + 60) 90% 89%),transparent 70%),#f3f6fb;color:var(--ink);font:17px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}button,input{font:inherit;color:inherit}a{color:var(--main)}
+button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+sup{line-height:0;font-size:.72em}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+.top{position:sticky;top:0;z-index:9;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;min-height:54px}
+.top b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a,.top button{color:var(--ink);font-weight:600;text-decoration:none;background:none;border:0;min-height:44px;padding:0 10px;display:inline-flex;align-items:center;border-radius:8px;font-size:15px;white-space:nowrap}
+.top a:hover,.top button:hover{background:var(--mt)}
+.cnt{color:#fff;background:#d14f07;border-radius:20px;min-width:22px;text-align:center;font:700 14px/22px var(--num);margin-left:6px;padding:0 6px}
+.cnt:empty{display:none}
+/* 首屏 */
+.hero{position:relative;background:#a8dcff;overflow:hidden}
+.hero .scene{display:block;width:100%;height:clamp(330px,38vw,440px)}
+.hero .say0{position:absolute;inset:0 0 auto;padding-top:clamp(18px,3vw,34px)}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.1;letter-spacing:.02em;color:#0d3b78}
+.hero p{font-size:17px;color:#17345f;max-width:30em;margin-top:6px}
+.sc{position:relative}.hero .sw{background:#fff}
+.hero .sw .wrap{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;padding-block:9px}
+.hero .sw p{color:var(--ink);margin:0;font-size:15px;flex:1 1 260px}
+.sw button{border:0;background:hsl(165 60% 90%);color:hsl(165 70% 22%);font-weight:700;border-radius:99px;min-height:44px;padding:0 14px;font-size:15px}
+.sw button[aria-pressed=true]{background:hsl(165 70% 28%);color:#fff}
+/* 选节：一条铁路，小火车停在你选的那一站 */
+.rail{position:relative;height:52px;margin-top:14px;border-bottom:5px solid #5d6b82}.rail::after{content:"";position:absolute;inset:auto 0 -11px;height:6px;background:repeating-linear-gradient(90deg,#b98a55 0 9px,transparent 9px 22px)}
+.rail svg{position:absolute;bottom:-3px;width:112px;transition:left .8s cubic-bezier(.3,.8,.3,1)}
+.secs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.secs button{border:2px solid var(--mb);background:var(--mt);border-radius:16px;text-align:left;padding:12px;line-height:1.35;display:grid;grid-template-columns:44px 1fr;gap:4px 11px;align-items:center;transition:transform .15s,box-shadow .15s}
+.secs button:hover{transform:translateY(-3px);box-shadow:0 8px 18px hsl(var(--mh) 60% 40%/.2)}
+.secs i.ic{grid-row:1/3;width:44px;height:44px;border-radius:13px;background:var(--mb);display:grid;place-items:center;font:normal 24px/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.secs b{font-size:16px;color:var(--mc)}.secs .on{border-color:var(--mc);box-shadow:0 0 0 4px var(--mb)}
+.secs .ex{background:linear-gradient(135deg,#fff4d6,#ffe39a);border-color:#e8a400;--mc:#7d5600}.secs .ex.on{box-shadow:0 0 0 4px #ffd45e}
+.pips{font-size:17px;line-height:1;letter-spacing:1px}.pips i{font-style:normal;color:#a3b0c4}.pips .y{color:#e39300}
+.best{font-size:14px;color:#6b4b00}
+/* 四步 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 14px}
+.steps button{min-height:56px;border:2px solid var(--mb);background:var(--mt);color:var(--mc);border-radius:16px;font-weight:700;font-size:18px;transition:transform .15s}
+.steps button:hover{transform:translateY(-2px)}.steps button span{font-size:22px;margin-right:8px;vertical-align:-2px;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.steps .on{background:var(--fill);border-color:transparent;color:var(--on);box-shadow:0 6px 16px hsl(var(--mh) 60% 40%/.35)}
+.steps button.y::after{content:" ★";color:#e39300}.steps button.y.on::after{color:inherit}
+/* 每一步的大卡片：上沿是渐变加小白点，往下化成白色 */
+#box{position:relative;border:2px solid var(--mb);border-radius:24px;background:radial-gradient(#ffffffd9 2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(100deg,hsl(var(--mh) 92% 90%),hsl(var(--h2) 90% 89%));padding:24px clamp(14px,2.6vw,30px) 28px;box-shadow:0 12px 32px hsl(var(--mh) 40% 40%/.13);isolation:isolate}
+#box::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:22px;background:linear-gradient(180deg,transparent 40px,#fff 190px)}
+#box h2{color:var(--mc)}#box:first-child{margin-top:18px}
+main{min-height:60vh;padding-bottom:70px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.3}h3{font-size:20px;line-height:1.4}
+.sub{color:var(--mute);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 40px;align-items:start;margin-top:16px}
+.two>*:only-child{grid-column:1/-1;max-width:760px}
+.life{--mh:150;font-size:17px;background:var(--mt);border-radius:14px;padding:12px 17px}.txt p{margin-top:12px}.txt ul,.txt ol{margin:12px 0 0;padding-left:1.4em}.txt li{margin:5px 0}
+.key{--mh:190;background:var(--mt);border:1.5px solid var(--mb);border-radius:14px;padding:13px 17px;margin-top:14px;font-weight:600}
+.trap{--mh:38;background:var(--mt);border:1.5px solid var(--mb);border-radius:14px;padding:12px 17px;margin-top:12px}.trap::before{content:"易错";font-weight:700;color:#b34100;margin-right:10px}
+.think{--mh:262;margin-top:14px;background:var(--mt);border:1.5px solid var(--mb);border-radius:14px;padding:13px 17px}
+.think .ans{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{min-height:48px;border-radius:99px;border:2px solid var(--mb);background:#fff;transition:transform .12s;color:var(--main);padding:4px 20px;font-weight:700}
+.btn:hover{background:var(--soft)}.btn:active:enabled{transform:scale(.96)}.btn.go{background:var(--fill);border-color:transparent;color:var(--on);box-shadow:0 4px 12px hsl(var(--mh) 60% 40%/.28)}.btn.go:hover{filter:brightness(1.1)}
+.btn.hot{background:linear-gradient(180deg,#ffd45e,#ffb81f);border-color:#e8a400;color:#3b2700;font-size:19px;padding-inline:30px}.btn.hot:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.4;cursor:default}.push{margin-left:auto}
+.dots{display:flex;gap:6px}.dots button{width:40px;height:44px;border:0;border-radius:13px;background:var(--mt);color:var(--mc);padding:0;font:700 17px var(--num)}.dots .on{background:var(--mc);color:#fff}
+/* 公式卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.card:nth-child(4n+1){--mh:205}.card:nth-child(4n+2){--mh:22}.card:nth-child(4n+3){--mh:150}.card:nth-child(4n){--mh:262}.card h3{color:var(--mc)}.card{background:var(--mt);border:2px solid var(--mb);border-radius:18px;padding:16px 18px}.card .f{font:700 24px/1.5 var(--num);color:var(--deep);margin:4px 0}
+.card p{font-size:16px}.card .eg{border-top:2px dashed var(--mb);margin-top:9px;padding-top:9px}
+.fr{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.25;margin:0 3px}.fr>span:first-child{border-bottom:2px solid;padding:0 5px}.fr>span{padding:0 5px}
+/* 题 */
+.stem{font-size:18px;line-height:1.75}
+.opts{display:grid;gap:9px;margin-top:14px}
+.opt{display:flex;gap:12px;text-align:left;align-items:center;border:2px solid var(--line);background:#fff;border-radius:16px;min-height:56px;padding:8px 14px}.opt:nth-child(1) i{--mh:205}.opt:nth-child(2) i{--mh:22}.opt:nth-child(3) i{--mh:150}.opt:nth-child(4) i{--mh:262}
+.opt:hover:enabled{border-color:var(--main)}.opt i{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:700 18px var(--num);background:var(--mb);color:var(--mc)}
+.opt.sel{border-color:var(--main);background:var(--soft)}.opt.no{opacity:.5;text-decoration:line-through}.opt.yes{border-color:var(--ok);background:var(--oksoft)}.opt.yes i{background:var(--ok);color:#fff}
+.opt:disabled{cursor:default}
+.talk{display:flex;gap:12px;align-items:flex-start;margin-top:16px}.talk:empty{display:none}.cat{--z:88px;display:block;width:var(--z);height:var(--z);flex:none;border-radius:50%;background:#cfe8ff no-repeat calc(var(--z)*-.46 - var(--z)*1.92*var(--c,0)) calc(var(--z)*-.12 - var(--z)*2.095*var(--r,0))/calc(var(--z)*15.36) calc(var(--z)*10.47);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--mb);margin:5px}.cat.m-happy,.cat.m-shy{background-color:#ffe3ec}.cat.m-shock{background-color:#fff0c4}.cat.m-pout{background-color:#ffdcc9}.cat.m-cry{background-color:#d6defa}.m-happy{animation:hop .5s ease-out 2}.m-shock,.m-pout{animation:shk .45s}.m-cry,.m-shy{animation:nod .8s}@keyframes hop{40%{transform:translateY(-12%) scale(1.03)}}@keyframes shk{20%{transform:translateX(-5px) rotate(-3deg)}50%{transform:translateX(5px) rotate(3deg)}80%{transform:translateX(-3px)}}@keyframes nod{50%{transform:translateY(6px) rotate(-3deg)}}.stand .face{align-self:center;padding-block:10px}.stand .face p{padding:8px 12px 0 0}.nm{display:block;font-size:14px;color:var(--deep)}.stand{display:flex;align-items:flex-end;gap:14px;background:radial-gradient(#ffffffb0 2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(100deg,#cdeaff,#e2dcff);border-radius:18px;overflow:hidden;max-width:460px;margin-top:16px;padding-top:14px}.stand p{align-self:center;font-weight:600;padding-right:18px}.wh{position:relative;flex:none;height:210px;aspect-ratio:33/36;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.wh i{position:absolute;inset:0;background-repeat:no-repeat;pointer-events:none}.hero .wh{position:absolute;right:max(10px,calc(50% - 540px));bottom:2px;height:clamp(150px,19vw,215px)}
+.bub{background:#e6f3ff;border:1.5px solid #b4d8f7;border-radius:4px 18px 18px;padding:11px 16px;flex:1}.bub.ok{background:var(--oksoft);border-color:#a3dfb9}.bub.no{background:var(--hotsoft);border-color:#f8c9a3}.bub p+p{margin-top:8px}
+.fd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.fl{font-weight:600}
+.in{width:116px;height:48px;border:2px solid #8fa0ba;border-radius:10px;text-align:center;font:700 20px var(--num);background:#fff}.in.exp{width:62px;height:38px;margin-left:-6px;align-self:flex-start;font-size:16px}
+.fd.good .in{border-color:var(--ok);background:var(--oksoft)}.fd.bad .in{border-color:var(--hot);background:var(--hotsoft)}
+.pickers{display:flex;flex-wrap:wrap;gap:7px}.pk{min-height:46px;border:2px solid #8fa0ba;border-radius:10px;background:#fff;padding:4px 15px}.pk[aria-checked=true]{background:var(--main);border-color:var(--main);color:#fff}
+.fd.good .pk[aria-checked=true]{background:var(--ok);border-color:var(--ok)}.fd.bad .pk[aria-checked=true]{background:#fff;color:var(--ink);border-color:var(--hot)}
+.work{border:2px solid #f0d58a;border-radius:16px;padding:14px 18px;margin-top:14px;background:linear-gradient(#f3e4b8 1px,transparent 1px) 0 13px/100% 34px #fffaea;line-height:34px}
+.work b{color:var(--deep)}.work .fr{line-height:17px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}.lv button{min-height:50px;border-radius:14px;border:2px solid var(--mb);background:var(--mt);color:var(--mc);font-weight:700}.lv button:nth-child(1){--mh:150}.lv button:nth-child(2){--mh:35}.lv button:nth-child(3){--mh:262}.lv .on{background:var(--fill);border-color:transparent;color:var(--on)}.lv button:disabled{opacity:.5;cursor:default}
+/* 跑道进度 */
+.road{position:relative;height:44px;margin:14px 0 18px;border-bottom:5px solid #5d6b82}.road::after{content:"";position:absolute;right:0;bottom:0;width:12px;height:34px;background:repeating-conic-gradient(#14213a 0 25%,#fff 0 50%) 0 0/12px 12px}
+.road svg{position:absolute;bottom:-3px;width:64px;transition:left .7s cubic-bezier(.3,.8,.3,1)}
+/* 考试 */
+.nos{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:14px 0 20px}.nos button{height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font:700 16px var(--num)}.nos .did{background:var(--soft);border-color:var(--soft)}.nos .on{border-color:var(--main);color:var(--main)}.nos .r{background:var(--oksoft);border-color:var(--ok)}.nos .x{background:var(--hotsoft);border-color:var(--hot)}
+.score{font:700 clamp(74px,14vw,130px)/1 var(--num);color:var(--main)}.score small{font-size:.28em;color:var(--mute)}
+.bars{margin-top:18px;display:grid;gap:9px}.bars div{display:grid;grid-template-columns:8.5em 1fr 4.5em;gap:10px;align-items:center}.bars i{height:14px;border-radius:7px;background:linear-gradient(var(--main),var(--main)) 0/var(--p) 100% no-repeat var(--line)}.bars span:last-child{font-family:var(--num);text-align:right}
+.party{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.lane{position:absolute;left:-420px;width:400px;display:flex;align-items:flex-end;animation:dash 2.6s linear forwards}.lane svg{width:250px}.lane .wh{height:150px}@keyframes dash{to{transform:translateX(calc(100vw + 460px))}}
+/* 图 */
+.two>figure:not(:has(.stage)){background:#fff;border:2px solid var(--mb);border-radius:18px;padding:12px}figure{align-self:start}.fig{display:block;width:100%;height:auto;max-width:560px;margin:auto;overflow:visible;touch-action:manipulation}
+.fig text{font-size:15px;fill:var(--ink)}.fig .s{font-size:13px;fill:#3e4c66}.fig .xs{font-size:11px}.fig .b{font-weight:700}.fig .h{font-size:19px;font-weight:700}.fig .w{fill:#fff}.fig .cm{fill:var(--fb)}.fig .ch{fill:#c24700}.fig .ck{fill:var(--ok)}
+.l{stroke:var(--ink);stroke-width:2;stroke-linecap:round}.ax{stroke:var(--ink);stroke-width:2;stroke-linecap:round}.tk{stroke:var(--ink);stroke-width:1.2}.grid{stroke:#d5deeb;stroke-width:1}
+.l1{stroke:var(--fb);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.l2{stroke:var(--hot);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.dsh{stroke:#6b7a94;stroke-width:1.6;stroke-dasharray:5 5}.nofill{fill:none}
+.f0{fill:#fff;stroke:var(--ink);stroke-width:2}.f1{fill:var(--fb)}.f1s{fill:var(--fbs)}.f2{fill:var(--hot)}.f2s{fill:#ffd9bf}.f3{fill:#ffc93c}.f4{fill:#46546c}.fg{fill:#4f9d69}.fgs{fill:#cfe8d5}.fr0{fill:#fff6d6;stroke:#8b6b14;stroke-width:1.6}.fwood{fill:#dca45f}.fk{fill:var(--ink)}
+.drag{cursor:grab;touch-action:none}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:15px;padding-block:20px}.foot button{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px;padding:0}
+/* 总目录 */
+.books{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px;padding-block:34px}.books h2{margin-bottom:12px}.books a,.books .soon{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:14px;min-height:76px;margin-top:10px;padding:10px 18px 10px 12px;border:2px solid var(--mb);border-radius:18px;background:var(--mt);text-decoration:none;color:var(--mc)}.books i{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font:700 28px var(--num);background:var(--mb)}.books b{font-size:19px}.books .soon{opacity:.72}.books a{box-shadow:0 8px 20px hsl(var(--mh) 50% 40%/.18)}.books a span{background:var(--mc);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700}
+@media(max-width:760px){.cat{--z:76px}.talk{gap:8px}.two,.books{grid-template-columns:minmax(0,1fr)}.rail{height:42px}.rail svg{width:88px}.secs{grid-template-columns:1fr 1fr;gap:8px}.secs button{padding:9px;grid-template-columns:36px 1fr;gap:3px 8px}.secs i.ic{width:36px;height:36px;font-size:19px}.secs b{font-size:15px}.secs .ex{grid-column:1/-1}.steps{gap:7px;margin:14px 0 10px}.steps button{font-size:15px;padding:5px 0;line-height:1.35}.steps button span{display:block;margin:0}#box{margin-inline:-8px}.two figure{order:-1}.hero .scene{height:310px}.lab .stand{display:none}.hero .wh{right:2px}.push{margin-left:0}.bars div{grid-template-columns:7em 1fr 4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 实验台 */
+.lab{margin-top:14px}@media(min-width:761px){.lab{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}@media(max-width:760px){.stage{padding:10px 6px}}.stage{background:hsl(var(--mh) 85% 91%);border:2px solid var(--mb);border-radius:22px;padding:12px;box-shadow:inset 0 -5px 0 hsl(var(--mh) 70% 82%);user-select:none;-webkit-user-select:none}.stage .fig{max-width:620px;border-radius:14px;overflow:hidden;background:#fff}.wall{fill:#cfeefc}.wall2{fill:#bfe5f7}.desk{fill:#e9b577}.desk2{fill:#cf9450}.task h3{margin:2px 0 6px}.lab .wh{height:170px}.lab .stand{max-width:none}
+.bench{justify-content:center;margin-top:10px}.bench [data-b=go],.bench [data-b=run]{background:var(--fill);border-color:transparent;color:var(--on);font-size:19px;padding-inline:34px}.w0{fill:#fff}.drive{width:100%;height:48px;accent-color:var(--hot);margin-top:8px}
+.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th,td{border:1px solid var(--line);padding:6px 5px;text-align:center;height:36px}td{font-family:var(--num)}th{background:var(--mt);font-weight:600}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}.knob{display:grid;grid-template-columns:3em 1fr;align-items:center;gap:8px}.knob .drive{margin:0}#sndBtn{font-size:19px;padding:0 8px;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="../index.html">← 目录</a><b>第二章 声现象</b><button id="wrongBtn">错题本<span class="cnt"></span></button></div></div>
+<header class="hero"><div class="sc"><div class="scene-box"></div><div class="wh" role="img" aria-label="小鲸老师，可以左右拖着转" tabindex="0"><i></i><i></i></div></div><div class="say0"><div class="wrap"><h1>声现象</h1><p>敲一下、拨一下、吹一下，声音就来了。它是怎么跑进耳朵的？</p></div></div><div class="sw"><div class="wrap"></div></div></header>
+<div class="wrap"><nav class="secs" id="nav" aria-label="选一节"></nav><main id="main"></main></div>
+<footer class="wrap foot">人教版 八年级上册 · 做题记录只保存在这台设备的浏览器里。<br><button id="reset">清空本章记录</button><br>小鲸老师：三维模型 banipest（MIT），形象原设计 上善无形、ZipZipPipe。</footer>
+<script>
+'use strict';
+/* 公共工具：取元素、画图、读数字。八、九年级所有章节共用 */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const R = (x, n = 6) => +(+x).toFixed(n);                                  // 去掉 0.1+0.2 这类尾巴
+const N = (x, dp) => (dp === undefined ? String(R(x)) : (+x).toFixed(dp)).replace('-', '−');
+const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const pow = (a, n) => `${a}×10<sup>${N(n)}</sup>`;
+const each = (lists, ok = () => true) => lists.reduce((all, l) => all.flatMap(x => l.map(y => [...x, y])), [[]]).filter(x => ok(...x));
+const neat = (x, dp = 2) => Math.abs(x * 10 ** dp - Math.round(x * 10 ** dp)) < 1e-7;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 动画循环：元素离开页面就自己停
+function loop(el, fn) { let last = 0; const go = t => { if (!el.isConnected) return; const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t; if (fn(dt) !== false) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+
+/* ---------- SVG ---------- */
+const F = n => +(+n).toFixed(1);
+const sv = (w, h, inner, label, cls = '') => `<svg class="fig ${cls}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const tx = (x, y, s, c = '', a = 'middle') => `<text x="${F(x)}" y="${F(y)}" class="${c}" text-anchor="${a}">${s}</text>`;
+const ln = (x1, y1, x2, y2, c = 'l') => `<line x1="${F(x1)}" y1="${F(y1)}" x2="${F(x2)}" y2="${F(y2)}" class="${c}"/>`;
+const rc = (x, y, w, h, c = 'f0', r = 0) => `<rect x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" rx="${r}" class="${c}"/>`;
+const ci = (x, y, r, c) => `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" class="${c}"/>`;
+const pa = (d, c) => `<path d="${d}" class="${c}"/>`;
+const gr = (x, y, inner, ex = '') => `<g transform="translate(${F(x)} ${F(y)})" ${ex}>${inner}</g>`;
+function arr(x1, y1, x2, y2, c = 'l') {                                    // 带箭头的线
+  const a = Math.atan2(y2 - y1, x2 - x1), p = k => `${F(x2 - 10 * Math.cos(a + k))},${F(y2 - 10 * Math.sin(a + k))}`;
+  return ln(x1, y1, x2, y2, c) + `<polyline points="${p(.45)} ${F(x2)},${F(y2)} ${p(-.45)}" class="${c} nofill"/>`;
+}
+// 坐标图。o: xm 横轴最大, ym 纵轴最大, xs/ys 每格多少, xl/yl 名称, lines:[{p:[[x,y]], c, name, at}]
+function graph(o) {
+  const W = o.w || 440, H = o.h || 290, L = 50, B = H - 42, T = 30, Rr = W - 34, X = v => L + (Rr - L) * v / o.xm, Y = v => B - (B - T) * v / o.ym;
+  let g = '';
+  for (let v = o.xs; v <= o.xm + 1e-9; v += o.xs) g += ln(X(v), T, X(v), B, 'grid');
+  for (let v = o.ys; v <= o.ym + 1e-9; v += o.ys) g += ln(L, Y(v), Rr, Y(v), 'grid');
+  g += arr(L, B, Rr + 22, B, 'ax') + arr(L, B, L, T - 18, 'ax') + tx(L - 8, B + 18, '0', 's');
+  const xe = o.xe || 1, ye = o.ye || 1;
+  for (let i = 1; i * o.xs <= o.xm + 1e-9; i++) if (i % xe === 0) g += tx(X(i * o.xs), B + 18, N(i * o.xs), 's');
+  for (let i = 1; i * o.ys <= o.ym + 1e-9; i++) if (i % ye === 0) g += tx(L - 8, Y(i * o.ys) + 5, N(i * o.ys), 's', 'end');
+  g += tx(Rr + 22, B + 36, o.xl, 's b', 'end') + tx(L + 10, T - 10, o.yl, 's b', 'start');
+  for (const l of o.lines || []) {
+    g += `<polyline points="${l.p.map(p => F(X(p[0])) + ',' + F(Y(p[1]))).join(' ')}" class="${l.c || 'l1'} nofill"/>`;
+    if (l.name) { const p = l.at || l.p[l.p.length - 1]; g += tx(X(p[0]) + (l.dx || 0), Y(p[1]) + (l.dy ?? -8), l.name, 'b'); }
+  }
+  return { X, Y, W, H, L, B, T, R: Rr, g: g + (o.more ? o.more(X, Y) : ''), svg(label) { return sv(W, H, this.g, label); } };
+}
+
+const LABS = {};
+/* 小鲸老师：三维模型在电脑上渲染好每个角度和动作，网页里按需要翻画面，能拖着转一圈。
+   模型 banipest/deepseek-chan-3d（MIT），形象原设计：上善无形、ZipZipPipe */
+const SHEET = { turn: ['whale-turn.webp', 6, 6], act: ['whale-act.webp', 8, 5] }, ACT = { idle: [0, 14, 5], happy: [14, 8, .9], shy: [22, 1, 1], shock: [23, 1, 1], pout: [24, 1, 1], cry: [25, 1, 1], run: [26, 12, .75] };
+// 对话框里的脸：只截头部放大，表情才看得清。m 是 ACT 里的名字
+const MOOD = { idle: '看着你', happy: '笑了', shy: '脸红了', shock: '吃了一惊', pout: '嘟着嘴在较劲', cry: '快哭了' };
+const catFace = m => `<span class="cat m-${m}" data-m="${m}" role="img" aria-label="小鲸老师${MOOD[m]}"></span>`;
+function bornFace(root) {
+  const e = $('.cat', root); if (!e) return; const [s, n, d] = ACT[e.dataset.m]; let t = 0, on = -1; e.style.backgroundImage = 'url(../shared/whale-act.webp)';
+  const put = i => { if (i === on) return; on = i; e.style.setProperty('--c', i % 8); e.style.setProperty('--r', i / 8 | 0); }; put(s);
+  if (n > 1 && !calm) loop(e, dt => { t += dt; put(s + (t / d * n | 0) % n); });
+}
+const whaleHTML = () => `<div class="wh" role="img" aria-label="小鲸老师，可以左右拖着转" tabindex="0"><i></i><i></i></div>`;
+function whale(el, act = 'idle') {
+  const [A, B] = $$('i', el); let t = 0, a = act, until = 0, az = 0, drag = null, back = 0, moved = 0, on = -1;
+  [[A, 'turn'], [B, 'act']].forEach(([e, k]) => { const [f, c, r] = SHEET[k]; e.style.backgroundImage = `url(../shared/${f})`; e.style.backgroundSize = `${c * 100}% ${r * 100}%`; });
+  const at = (e, k, i) => { const [, c, r] = SHEET[k], n = (k === 'turn' ? 1000 : 0) + i; if (n === on) return; on = n; e.style.backgroundPosition = `${i % c / (c - 1) * 100}% ${(i / c | 0) / (r - 1) * 100}%`; A.style.visibility = k === 'turn' ? '' : 'hidden'; B.style.visibility = k === 'act' ? '' : 'hidden'; };
+  const draw = () => { const k = ((Math.round(az / 10) % 36) + 36) % 36; if (k || drag !== null) at(A, 'turn', k); else { const [s, n, d] = ACT[a]; at(B, 'act', s + (n === 1 ? 0 : (t / d * n | 0) % n)); } };
+  const react = (k, s = 1.8) => { el.classList.remove('m-happy', 'm-shy', 'm-shock', 'm-pout', 'm-cry'); void el.offsetWidth; el.classList.add('m-' + k); az = 0; a = k; t = 0; until = s; draw(); };
+  el.onpointerdown = e => { drag = e.clientX; moved = 0; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => { if (drag === null) return; const d = e.clientX - drag; drag = e.clientX; moved += Math.abs(d); az += d * 1.1; draw(); };
+  el.onpointerup = el.onpointercancel = () => { if (drag === null) return; drag = null; back = 1.6; if (moved < 5) react(pick(['happy', 'happy', 'shy', 'shock'])); };
+  el.onkeydown = e => { const d = { ArrowLeft: -10, ArrowRight: 10 }[e.key]; if (d) { e.preventDefault(); az += d; back = 1.6; draw(); } else if (e.key === 'Enter') react('happy'); };
+  draw();
+  if (!calm) loop(el, dt => {
+    t += dt; if (until && (until -= dt) <= 0) { until = 0; a = act; }
+    if (drag === null && back > 0) back -= dt;
+    else if (drag === null && az) { az = ((az + 180) % 360 + 360) % 360 - 180; az = Math.abs(az) < 6 ? 0 : az - Math.sign(az) * Math.min(Math.abs(az), 300 * dt); }
+    draw();
+  });
+  return { react };
+}
+const bornWhales = root => $$('.wh:not([data-on])', root).map(e => { e.dataset.on = 1; return whale(e, e.dataset.act || 'idle'); });
+
+/* ---------- 填空：数字、科学记数法、选一个 ---------- */
+/* 一个空 = { label, unit, v 得数, tol 允许误差, dp 必须写几位小数, traps:[[错的得数, 说给学生的话]] }
+   或 { label, opts:[…], ans:第几个, w:{错的第几个: 话} }，或 { label, sci:[a,n], unit } */
+const fieldsHTML = fs => fs.map((f, i) => `<div class="fd" data-i="${i}">${f.label ? `<span class="fl">${f.label}</span>` : ''}` + (f.opts
+  ? `<span class="pickers" role="radiogroup" aria-label="${(f.label || '选一个').replace(/<[^>]+>/g, '')}">${f.opts.map((o, k) => `<button type="button" class="pk" role="radio" aria-checked="false" data-k="${k}">${o}</button>`).join('')}</span>`
+  : f.sci ? `<input class="in" inputmode="decimal" autocomplete="off" aria-label="前面的数"><span>×10</span><input class="in exp" inputmode="text" autocomplete="off" aria-label="指数，可以是负数"><span>${f.unit}</span>`
+    : `<input class="in" inputmode="decimal" autocomplete="off" aria-label="${(f.label || '答案').replace(/<[^>]+>/g, '')}"><span>${f.unit || ''}</span>`) + '</div>').join('');
+function bindFields(root, onchange = () => { }) {
+  $$('.pk', root).forEach(b => b.onclick = () => { $$('.pk', b.parentNode).forEach(x => x.setAttribute('aria-checked', x === b)); onchange(); });
+  $$('.in', root).forEach(i => i.oninput = onchange);
+}
+const rawFields = root => $$('.fd', root).map(d => { const p = $('.pickers', d); if (p) { const c = $('[aria-checked=true]', p); return c ? c.dataset.k : ''; } return $$('.in', d).map(i => i.value.replace(/\|/g, '').trim()).join('|'); });
+function putFields(root, raw) { $$('.fd', root).forEach((d, i) => { const r = raw?.[i]; if (!r) return; const p = $('.pickers', d); if (p) $(`[data-k="${r}"]`, p)?.setAttribute('aria-checked', true); else $$('.in', d).forEach((e, k) => e.value = r.split('|')[k] || ''); }); }
+function readNum(s) {
+  s = s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[．。]/g, '.').replace(/[－−–—]/g, '-').replace(/＋/g, '+').replace(/\s/g, '');
+  return /^[-+]?(\d+(\.\d+)?|\.\d+)$/.test(s) ? { v: +s, dp: (s.split('.')[1] || '').length } : null;
+}
+function judge(f, raw) {
+  if (!raw || raw.replace(/\|/g, '') === '') return { ok: false, empty: true, msg: '还有空没填。' };
+  if (f.opts) return +raw === f.ans ? { ok: true } : { ok: false, msg: f.w?.[raw] || '这个判断不对，回到题目里再找一找依据。' };
+  if (f.sci) {
+    const [a, n] = raw.split('|').map(x => readNum(x || '')); if (!a || !n) return { ok: false, empty: true, msg: '前面的数和右上角的指数都要填，指数可以是负数。' };
+    if (n.dp || !Number.isInteger(n.v)) return { ok: false, msg: '10 右上角的指数要写整数。' };
+    const same = Math.abs(a.v * 10 ** (n.v - f.sci[1]) - f.sci[0]) < 1e-9;
+    if (same && a.v >= 1 && a.v < 10) return { ok: true };
+    return { ok: false, msg: same ? '大小对了。科学记数法前面的数要大于等于 1、小于 10，再调整一下。' : a.v === f.sci[0] ? (n.v === -f.sci[1] ? '指数的正负反了。换成大单位，数会变小，想想指数该是正还是负。' : '前面的数对了，指数再核对一下进率。') : '先把前面的数写成 1 到 10 之间，再数指数。' };
+  }
+  const x = readNum(raw); if (!x) return { ok: false, empty: true, msg: '这里只填数字，单位已经写在后面了。' };
+  if (Math.abs(x.v - f.v) <= (f.tol || 0) + 1e-9 * Math.max(1, Math.abs(f.v))) {
+    if (f.dp !== undefined && x.dp !== f.dp) return { ok: false, msg: f.dpSay || `数值对了，小数位数不对。这里要写到小数点后第 ${f.dp} 位，末尾的 0 也要写。` };
+    return { ok: true };
+  }
+  const t = (f.traps || []).find(t => Math.abs(t[0] - x.v) <= Math.max(1e-9, (f.tol || 0) / 2)); if (t) return { ok: false, msg: t[1] };
+  for (const k of [10, 100, 1000, 60, 3600, 3.6]) if (f.v && (Math.abs(x.v - f.v * k) < 1e-6 * Math.abs(f.v * k) || Math.abs(x.v * k - f.v) < 1e-6 * Math.abs(f.v))) return { ok: false, msg: '思路差不多对了，问题多半出在单位换算上。先看看每个量的单位。' };
+  return { ok: false, msg: '这个得数不对。先写出要用的公式，再把数和单位一起代进去算一遍。' };
+}
+const fieldAns = f => f.opts ? f.opts[f.ans] : f.sci ? `${pow(f.sci[0], f.sci[1])} ${f.unit}` : `${N(f.v, f.dp)}${f.unit ? ' ' + f.unit : ''}`;
+const GEN = {};
+
+/* 各章共用的零件：按钮和拖动、常用小图、题目写法、声音和波形 */
+const btns = (list, cls = 'btn') => `<div class="row bench">${list.map(([k, t]) => `<button class="${cls}" data-b="${k}">${t}</button>`).join('')}</div>`;
+const svgX = (svg, e) => { const m = svg.getScreenCTM(); return (e.clientX - m.e) / m.a; };
+const dragX = (svg, sel, get, set) => { let d = null; svg.addEventListener('pointerdown', e => { if (!e.target.closest(sel)) return; d = svgX(svg, e) - get(); svg.setPointerCapture(e.pointerId); e.preventDefault(); }); svg.addEventListener('pointermove', e => { if (d !== null) set(svgX(svg, e) - d); }); ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (d !== null) { d = null; set(null); } })); };
+const PEOPLE = (x, y, hair, top) => gr(x, y, `<path d="M-13 30c0-15 5-20 13-20s13 5 13 20z" fill="${top}"/><circle r="9" fill="#f6cfa8"/><path d="${hair}" fill="#2b2230"/>`);
+const SHORT = 'M-10-1c-1-9 4-12 10-12s11 3 10 12c-3-5-6-6-10-6s-7 1-10 6z', LONG = 'M-10 9c-3-14-2-22 10-22s13 8 10 22c-3-3-2-12-4-14-4-1-8-1-12 0-2 2-1 11-4 14z';
+// 刻度尺：从 a 到 b 厘米，x 是 a 刻度的位置，k 是每厘米多宽
+const ruler = (x, y, k, a, b, o = {}) => { let g = rc(x - 12, y, (b - a) * k + 24, 52, 'fr0', 4); for (let i = 0; i <= (b - a) * 10; i++) g += ln(x + i * k / 10, y, x + i * k / 10, y + (i % 10 ? i % 5 ? 9 : 14 : 20), 'tk'); for (let i = a; i <= b; i++) g += tx(x + (i - a) * k, y + 37, i, 's b'); return g + (o.nounit ? '' : tx(x + (b - a) * k + 4, y + 49, 'cm', 'xs', 'end')); };
+const carSVG = (c = '#1457c8') => `<path d="M-34 0v-13q0-5 6-6l10-2 9-11q2-3 6-3h12q4 0 7 3l9 11 7 2q5 1 5 6V0z" fill="${c}"/><path d="M-13-21l7-8h8v8zM5-21v-8h5l7 8z" fill="#dff1ff"/><circle cx="-18" r="7" fill="#1c2b45"/><circle cx="18" r="7" fill="#1c2b45"/><circle cx="-18" r="2.500" fill="#fff"/><circle cx="18" r="2.500" fill="#fff"/>`;
+const treeSVG = '<rect x="-4" y="-30" width="8" height="30" fill="#7a5a3a"/><path d="M0-92c18 12 23 28 21 42-2 17-11 25-21 25s-19-8-21-25c-2-14 3-30 21-42z" fill="#2f8a5b"/><path d="M0-92c18 12 23 28 21 42-2 17-11 25-21 25z" fill="#23724a"/>';
+// 停表：大盘一圈 30 s，小盘一圈 15 min
+const watch = (cx, cy, r, sec, face = '') => {
+  const P = (a, q) => [cx + q * Math.sin(a), cy - q * Math.cos(a)], T = Math.PI * 2; let g = rc(cx - 9, cy - r - 25, 18, 16, 'f4', 3) + ci(cx, cy, r + 11, 'f4') + ci(cx, cy, r, 'f0');
+  for (let i = 0; i < 150; i++) { const a = T * i / 150, big = i % 25 === 0, m = i % 5 === 0; if (r > 100 || m) g += ln(...P(a, r - 2), ...P(a, r - (big ? 15 : m ? 10 : 5)), 'tk'); }
+  for (let i = 1; i <= 6; i++) g += tx(...P(T * i / 6, r - 27).map((v, k) => v + (k ? 6 : 0)), i * 5, 'b');
+  const sy = cy - r * .36, sr = r * .3, Q = (a, q) => [cx + q * Math.sin(a), sy - q * Math.cos(a)]; g += ci(cx, sy, sr, 'f1s');
+  for (let i = 0; i < 30; i++) g += ln(...Q(T * i / 30, sr), ...Q(T * i / 30, sr - (i % 2 ? 3 : 6)), 'tk');
+  for (const m of [3, 6, 9, 12, 15]) g += tx(...Q(T * m / 15, sr - 13).map((v, k) => v + (k ? 4 : 0)), m, 'xs');
+  g += ln(cx, sy, ...Q(T * sec / 900, sr - 6), 'l') + ln(...P(T * sec / 30 + Math.PI, 16), ...P(T * sec / 30, r - 14), 'l2') + ci(cx, cy, 5, 'f2') + tx(cx, cy + r * .5, face, 's'); return g;
+};
+const Q = (lv, stem, opts, w, h, sol, fig) => ({ lv, stem, opts, w, h, sol, fig }), QZ = {};
+const E = (stem, opts, w, h, sol, fig) => Q(2, stem, opts, w, [h], sol, fig);
+const LESS = {}, CARDS = {};
+const G = (id, name, bank, make, check) => GEN[id] = { name, bank, make, check };
+
+/* ---------- 声音：点了才响，音量封顶，右上角能关 ---------- */
+const Snd = (() => {
+  let c, out, mute = false; try { mute = localStorage.getItem('czwl-mute') === '1'; } catch { }
+  const ctx = () => { if (!c) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; c = new A(); out = c.createGain(); out.gain.value = .5; out.connect(c.destination); } if (c.state === 'suspended') c.resume(); return c; };
+  // f 频率，g 响度 0～1，dur 几秒，parts 各倍频的强弱（音色，已按有效值拉平，换音色不会变响），keep 不衰减，noise 杂音
+  const play = ({ f = 440, g = .4, dur = 1, parts = [1], keep = false, noise = false }) => {
+    if (mute || !ctx()) return { stop() { } }; const t = c.currentTime, e = c.createGain(), sum = Math.hypot(...parts); g = clamp(g, 0.0002, 1); e.connect(out);
+    e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(g, t + .012); if (keep) e.gain.setValueAtTime(g, t + Math.max(.02, dur - .06)); e.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    let src; if (noise) { const b = c.createBuffer(1, c.sampleRate * dur, c.sampleRate), d = b.getChannelData(0); let v = 0; for (let i = 0; i < d.length; i++) { if (i % 9 === 0) v = Math.random() * 2 - 1; d[i] = v * .7; } src = c.createBufferSource(); src.buffer = b; }
+    else { src = c.createOscillator(); src.setPeriodicWave(c.createPeriodicWave(new Float32Array(parts.length + 1), new Float32Array([0, ...parts.map(x => x / sum)]), { disableNormalization: true })); src.frequency.value = f; }
+    src.connect(e); src.start(t); src.stop(t + dur + .02);
+    return { stop() { try { const n = c.currentTime; e.gain.cancelScheduledValues(n); e.gain.setTargetAtTime(0.0001, n, .015); src.stop(n + .12); } catch { } } };
+  };
+  const button = () => { const b = document.createElement('button'), put = () => { b.textContent = mute ? '🔇' : '🔊'; b.setAttribute('aria-label', mute ? '声音已关，点一下打开' : '声音开着，点一下关掉'); }; put(); b.id = 'sndBtn'; b.onclick = () => { mute = !mute; if (mute && c) c.suspend(); try { localStorage.setItem('czwl-mute', mute ? '1' : '0'); } catch { } put(); }; $('#wrongBtn').before(b); };
+  return { play, button };
+})();
+// 波形：从 x 起、宽 w，n 个完整的波，幅度 amp，parts 同上；rough 是杂乱的波
+const wavePts = (x, y, w, amp, n, o = {}) => { const P = o.parts || [1], f = a => P.reduce((s, k, i) => s + k * Math.sin((i + 1) * a), 0); let top = 0; for (let i = 0; i < 200; i++) top = Math.max(top, Math.abs(f(i / 200 * 2 * Math.PI)));
+  const m = Math.max(120, n * 28 | 0), rough = i => Math.sin(i * 1.7) * .5 + Math.sin(i * .61 + 2) * .55 * Math.sin(i * .23) + Math.sin(i * 2.9 + 1) * .4 * Math.cos(i * .37); return [...Array(m + 1)].map((_, i) => `${F(x + w * i / m)},${F(y - amp * (o.rough ? clamp(rough(i), -1, 1) : f(i / m * n * 2 * Math.PI + (o.ph || 0)) / top))}`).join(' '); };
+const wave = (x, y, w, amp, n, c = 'l1', o) => `<polyline points="${wavePts(x, y, w, amp, n, o)}" class="${c} nofill"/>`;
+
+/* 第二章 声现象：名称、首屏海边音乐台、小图 */
+const CH = { id: '8-ch02', icons: ['🔔', '🎸', '🦇', '🔇'], secs: [], exam: { sets: [] } };
+// 音色：各倍频的强弱。波形按它画，声音也按它响
+const TONE = { 音叉: [1], 竹笛: [1, .55, .12], 小提琴: [1, .62, .5, .38, .3, .22], 鼓: [1, .5, .3], 吉他: [1, .6, .4, .2, .1] };
+CH.runner = `<svg viewBox="0 0 300 126" aria-hidden="true"><path d="M8 40q0-10 10-10h214q30 0 44 34l12 28q4 14-10 14H18q-10 0-10-10z" fill="#ff7a45"/><path d="M8 78h278l3 14q2 14-11 14H18q-10 0-10-10z" fill="#ffd36b"/><g fill="#24344f">${[24, 74, 124].map(x => `<rect x="${x}" y="42" width="40" height="28" rx="6"/>`).join('')}<path d="M222 42h12q18 0 28 28h-40z"/></g><rect x="174" y="40" width="34" height="62" rx="5" fill="#fff"/><rect x="181" y="47" width="20" height="24" rx="4" fill="#24344f"/><path d="M96 30v-8h14l24-18v44l-24-18z" fill="#1f6fd0"/><path d="M146 8q12 14 0 30M160 0q20 22 0 46" fill="none" stroke="#1f6fd0" stroke-width="6" stroke-linecap="round"/><rect x="10" y="104" width="272" height="8" fill="#46546c"/>${[50, 100, 196, 246].map(x => `<circle cx="${x}" cy="114" r="12" fill="#2a364b"/><circle cx="${x}" cy="114" r="4.500" fill="#b9c5d6"/>`).join('')}</svg>`;
+CH.hero = (box, bar) => {
+  const kid = (x, y, hair, top, arms) => gr(x, y, `<path d="M-14 118h11v30h-11zM4 118h11v30H4z" fill="#26324a"/><path d="M-21 122V70c0-13 8-19 21-19s21 6 21 19v52z" fill="${top}"/><circle cy="30" r="20" fill="#f6cfa8"/><path d="${hair}" fill="#2b2230"/><circle cx="-7" cy="33" r="2.200" fill="#2b2230"/><circle cx="7" cy="33" r="2.200" fill="#2b2230"/><path d="M-5 41q5 4 10 0" fill="none" stroke="#a2533a" stroke-width="2"/>${arms}`), S = 'M-21 28C-23 8-12 3 0 3s23 5 21 25c-4-9-11-11-21-11s-17 2-21 11z', L = 'M-21 58C-27 16-19 3 0 3s27 13 21 55c-7-5-3-26-6-33-7-4-23-4-30 0-3 7 1 28-6 33z';
+  const arm = d => `<path d="${d}" fill="none" stroke="#f6cfa8" stroke-width="9" stroke-linecap="round"/>`;
+  box.innerHTML = `<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="海边音乐台上，三名同学在敲鼓、弹吉他和吹竹笛"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ad4ff"/><stop offset="1" stop-color="#fff0d2"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#3fb6e0"/><stop offset="1" stop-color="#7fd8e6"/></linearGradient></defs><rect x="-400" width="2000" height="420" fill="url(#sky)"/><circle cx="1010" cy="84" r="58" fill="#ffe9a3" opacity=".6"/><circle cx="1010" cy="84" r="37" fill="#ffd045"/><path d="M-400 246h2000v90h-2000z" fill="url(#sea)"/><path d="M-400 250Q-120 170 90 214T330 250zM820 250q130-70 270-40t510 40z" fill="#74cda4"/><g id="sw">${[262, 280, 298].map((y, i) => `<path d="M-460 ${y}${'q20-7 40 0t40 0'.repeat(27)}" fill="none" stroke="#fff" stroke-width="3" opacity="${.7 - i * .15}"/>`).join('')}</g><path d="M-400 330q500-34 1000-14t1000 6v98h-2000z" fill="#ffe0a3"/>
+    <path d="M296 346h470l34 34H262z" fill="#d98f52"/><path d="M262 380h538v40H262z" fill="#b46a36"/><path d="M262 380h538" stroke="#ffd36b" stroke-width="6"/>${[...Array(17)].map((_, i) => `<circle cx="${280 + i * 32}" cy="402" r="5" fill="#ffe9a3"/>`).join('')}
+    <g id="rings" fill="none" stroke-width="5"></g>
+    ${kid(392, 196, S, '#1f6fd0', '')}<g id="a0">${gr(392, 268, '<path d="M-46 0v62c0 22 92 22 92 0V0z" fill="#e2493b"/><path d="M-46 18l23 44 23-44 23 44 23-44" fill="none" stroke="#ffd36b" stroke-width="4"/><ellipse id="skin" rx="46" ry="12" fill="#fff6e0" stroke="#8b3a22" stroke-width="4"/>')}</g><g id="stick">${gr(392, 196, arm('M-19 66q-20 4-8-12') + arm('M19 66q22 6 10-12') + '<path d="M-28 52L-8 66M30 52L8 66" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/>')}</g>
+    ${kid(520, 206, L, '#ffc93c', arm('M-19 74q-16 22 12 24'))}<g id="a1" transform="translate(520 300) rotate(-16)"><path d="M-36-17c14-9 22 3 32-1 8-3 22-4 22 18s-14 21-22 18c-10-4-18 8-32-1-15-10-15-24 0-34z" fill="#e08a3c"/><circle cx="-10" r="8" fill="#5b3216"/><path d="M14-5h62v10H14z" fill="#7a4620"/><path d="M76-8h16v16H76z" fill="#5b3216"/><path id="str" d="M-28 0H78" stroke="#fff" stroke-width="2.500" fill="none"/></g>${gr(520, 206, arm('M19 74q30 10 36-6'))}
+    ${kid(642, 200, S, '#1aa38c', '')}<g id="a2" transform="translate(642 242) rotate(7)"><rect x="-8" y="-5" width="92" height="10" rx="5" fill="#6fb244"/>${[24, 36, 48, 60, 72].map(x => `<circle cx="${x}" cy="-1" r="2.300" fill="#24421a"/>`).join('')}</g>${gr(642, 200, arm('M-18 72q26 10 44-20') + arm('M19 72q34 4 38-18'))}</svg>`;
+  const T = [['敲鼓', '鼓面在振动', '#e2493b', 392, 262, () => { Snd.play({ f: 110, g: .8, dur: .5, parts: TONE.鼓 }); Snd.play({ noise: 1, g: .12, dur: .08 }); }], ['弹吉他', '琴弦在振动', '#d97706', 512, 300, () => [262, 330, 392].forEach((f, i) => setTimeout(() => Snd.play({ f, g: .35, dur: 1.4, parts: TONE.吉他 }), i * 90))], ['吹竹笛', '笛子里的空气在振动', '#17806d', 700, 246, () => [659, 784, 880].forEach((f, i) => setTimeout(() => Snd.play({ f, g: .3, dur: .34, parts: TONE.竹笛, keep: true }), i * 300))]];
+  bar.innerHTML = T.map((t, i) => `<button data-m="${i}">${t[0]}</button>`).join('') + '<p>点一样乐器，听一听，看看是哪里在振动。</p>';
+  const e = k => $('#' + k, box); let who = -1, t = 0, w = 0; const sea = $('#sw', box);
+  const rings = () => { const [, , c, x, y] = T[who] || []; e('rings').innerHTML = who < 0 || t > 2.6 ? '' : [0, .35, .7, 1.05].map(d => { const a = calm ? .5 + d : t - d; return a <= 0 || a > 1.6 ? '' : `<circle cx="${x}" cy="${y}" r="${F(30 + a * 150)}" stroke="${c}" opacity="${F(.75 * (1 - a / 1.6) * 10) / 10}"/>`; }).join(''); };
+  const body = () => { const k = who < 0 || t > 1.6 ? 0 : Math.sin(t * 60) * Math.exp(-t * 2.2); e('skin').setAttribute('ry', F(12 + (who === 0 ? k * 7 : 0))); e('stick').setAttribute('transform', `translate(0 ${F(who === 0 && t < .3 ? 10 * Math.sin(t / .3 * Math.PI) : 0)})`); e('str').setAttribute('d', `M-28 0Q25 ${F(who === 1 ? k * 16 : 0)} 78 0`); e('a2').setAttribute('transform', `translate(642 ${F(242 + (who === 2 ? k * 1.5 : 0))}) rotate(7)`); };
+  $$('button', bar).forEach((b, i) => b.onclick = () => { who = i; t = 0; T[i][5](); $$('button', bar).forEach(x => x.setAttribute('aria-pressed', x === b)); $('p', bar).textContent = `${T[i][0]}时，${T[i][1]}。声音从这里出发，通过空气传到你的耳朵。`; rings(); });
+  if (!calm) loop(box, dt => { if (scrollY > 460 || document.hidden) return; w += dt; sea.setAttribute('transform', `translate(${F(Math.sin(w * .7) * 24)} 0)`); if (who >= 0 && t < 3) { t += dt; rings(); body(); } });
+};
+Snd.button();
+
+/* ---------- 本章用的图 ---------- */
+const bellSVG = (k = 0) => `<g transform="rotate(${F(k)})"><path d="M-20 22c6-6 4-16 5-24 1-13 7-19 15-19s14 6 15 19c1 8-1 18 5 24z" fill="#ffc93c"/><path d="M-20 22h40" stroke="#c98a00" stroke-width="4" stroke-linecap="round"/><circle cy="28" r="5" fill="#c98a00"/></g>`;
+// 音叉：x,y 是底座中心，d 是叉股张开多少
+const forkSVG = (x, y, d = 0) => gr(x, y, `<rect x="-62" y="-34" width="124" height="34" rx="4" class="fwood"/><rect x="-50" y="-26" width="100" height="18" rx="3" fill="#8a5a2c"/><path d="M0-34v-34" stroke="#7b8aa3" stroke-width="10"/><path d="M${F(-24 - d)}-190Q-24-120-24-94q0 26 24 26t24-26Q24-120 ${F(24 + d)}-190" fill="none" stroke="#7b8aa3" stroke-width="11" stroke-linecap="round"/>`);
+const earSVG = '<path d="M-14 6c-6-26 6-38 20-36 16 2 20 18 12 30-6 9-8 9-9 18-2 11-16 12-18 2" fill="#f6cfa8" stroke="#a2683a" stroke-width="3"/><path d="M-5 2c-3-15 4-23 12-22 9 2 9 12 3 18-5 4-7 5-6 11" fill="none" stroke="#a2683a" stroke-width="3" stroke-linecap="round"/>';
+const scr = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#f2f8ff" stroke="#8fb4dd" stroke-width="2"/>` + ln(x + 6, y + h / 2, x + w - 6, y + h / 2, 'grid');
+const cliff = (x, h = 170) => `<path d="M${x} 230v-${h}q14-16 34-12t40-10 60 6v${h + 16}z" fill="#8d7a68"/><path d="M${x} 230v-${h}l16 30-6 40 14 34-10 36 8 30z" fill="#6f5e4f"/><path d="M${x} ${230 - h}q14-16 34-12t40-10 60 6v14q-40-10-66 0t-68 2z" fill="#6fce8f"/>`;
+
+/* 四个实验台。规则见 engine/app.js 的 drawLab */
+const stageOf = (stage, w, h, label) => { stage.innerHTML = `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"></svg><div class="tb"></div><div class="bn"></div>`; return [$('svg', stage), $('.bn', stage), $('.tb', stage)]; };
+const on_ = (bn, k, fn) => { const b = $(`[data-b="${k}"]`, bn); if (b) b.onclick = () => fn(b); };
+// 两次点击至少隔 ms 毫秒，免得声音叠在一起、来不及看
+const gap = ms => { let at = -1e9; return fn => e => { const n = performance.now(); if (n - at < ms) return; at = n; fn(e); }; };
+const arcs = (x, y, k, c = '#f2600c', dir = 1) => [0, 1, 2].map(i => { const r = 16 + i * 12; return `<path d="M${F(x + dir * r * .7)} ${F(y - r * .7)}A${r} ${r} 0 0 ${dir > 0 ? 1 : 0} ${F(x + dir * r * .7)} ${F(y + r * .7)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity="${F(clamp(k * 1.6 - i * .3, 0, 1) * 10) / 10}"/>`; }).join('');
+
+/* 1 声音怎样产生，怎样传到耳朵 */
+const SPEED = [['空气', 340, '#8fd0ff'], ['水', 1500, '#4aa8e8'], ['钢铁', 5200, '#8b99b0']];
+LABS.source = {
+  name: '敲音叉、抽空气、喊山谷', ask: '声音从哪里来？中间要是什么都没有，你还听得见吗？',
+  tasks: [
+    { t: '敲一下音叉，再用手按住它。', d: '乒乓球用细线吊着，轻轻挨着音叉。盯住小球。', tip: '小球是被谁弹开的？手按住以后，音叉还在振动吗？', fields: () => [{ label: '音叉发声时，小球', opts: ['被弹开', '一动不动'], ans: 0 }, { label: '用手按住以后，音叉', opts: ['停止发声', '继续发声'], ans: 0 }], after: '音叉在振动，所以把小球弹开。振动太小，眼睛看不清，就借小球把它放大，这叫转换法。手一按，振动停止，发声也就停止了。' },
+    { t: '抽掉罩子里的空气，再放回去。', d: '把滑块拖到最右边抽气，听铃声、看响度条。等铃响两声，再拖回最左边。', tip: '看右边的响度条：空气变少时，它往哪边变？', fields: () => [{ label: '抽气时，听到的铃声', opts: ['变小', '变大', '不变'], ans: 0 }, { label: '放气时，听到的铃声', opts: ['变大', '变小', '不变'], ans: 0 }], after: '空气越少，声音越小。罩子里总会剩一点空气，所以铃声没有完全消失。照这个趋势推下去：如果一点空气都没有，就什么也听不到，真空不能传声。这是在实验的基础上推理出来的。' },
+    { t: '让声音在三种物质里比赛。', d: '三条赛道都长 1000 m。点“敲一下”，看谁先到。画面放慢了一半。', tip: '谁用的时间最短，谁就最快。', fields: () => [{ label: '传得最快的是', opts: ['空气', '水', '钢铁'], ans: 2 }, { label: '传得最慢的是', opts: ['空气', '水', '钢铁'], ans: 0 }], after: '一般情况下，声音在固体中传得最快，液体中慢一些，气体中最慢。也有例外：声音在软木里只有约 500 m/s，比在水里还慢。' },
+    { t: '对着山崖喊一声，算出离它有多远。', d: '点“喊一声”，等回声传回来，停表会自己停。空气中的声速取 340 m/s。', tip: '停表记下的是去和回两趟的时间。先除以 2，再乘声速。', fields: b => [{ label: '人到山崖', v: b.D, unit: 'm', traps: [[b.D * 2, '这是声音去和回一共走的路程。人到山崖只有一半。'], [b.D * 4, '时间要除以 2，不是乘 2。声音走了一个来回。']] }], after: b => `s = 340 m/s × ${N(b.D / 170, 1)} s ÷ 2 = ${b.D} m。回声测距离，千万别忘了除以 2。` }
+  ],
+  end: '声音是由物体的振动产生的，传播要靠介质，真空不能传声。声音遇到障碍物会反射回来，形成回声，用它能测距离。',
+  mount(stage, api) {
+    const b = { D: pick([255, 340, 425, 510]) }, [svg, bn] = stageOf(stage, 440, 262, '实验台'), room = rc(0, 0, 440, 262, 'wall') + rc(0, 214, 440, 48, 'desk') + rc(0, 214, 440, 5, 'desk2');
+    let task = 0, A = 0, t = 0, th = 0, om = 0, hit = 0, snd = null, since = 0, low = 0, high = 0, air = 1, ding = 0, seen = false, run = 0, tm = 0;
+    const draw = () => {
+      if (task === 0) { const px = 254, L = 60, bx = px + L * Math.sin(th), by = 22 + L * Math.cos(th), v = A * Math.sin(t * 70) * 5; svg.innerHTML = room + rc(240, 14, 92, 8, 'fwood', 3) + forkSVG(210, 214, v) + ln(px, 22, bx, by, 'l') + ci(bx, by, 14, 'f0') + (A ? arcs(160, 60, A, '#f2600c', -1) + arcs(318, 70, A) : '') + (hit === 2 ? gr(148, 58, '<path d="M-54-14h52q14 0 26 8t28 6q8 6-2 10l-40 14q-20 6-64 2z" fill="#f6cfa8" stroke="#a2683a" stroke-width="2"/>') : '') + tx(70, 250, A ? '音叉在振动' : '音叉静止', 'b'); return; }
+      if (task === 1) { const n = Math.round(air * 46); let g = room; for (let i = 0; i < n; i++) { const a = i * 2.4, r = Math.sqrt((i + .5) / 46) * 72; g += ci(165 + r * Math.cos(a), 128 + r * Math.sin(a) * .95 + (r * Math.sin(a) > 60 ? -8 : 0), 3, 'f1'); }
+        g += `<path d="M82 214V120q0-84 83-84t83 84v94z" fill="#bfe6ff" fill-opacity=".28" stroke="#5b86ad" stroke-width="4"/>` + rc(64, 210, 202, 12, 'f4', 4) + ln(165, 40, 165, 96, 'l') + gr(165, 118, bellSVG(ding > 0 ? Math.sin(t * 60) * 8 : 0)) + `<path d="M266 216h44v-22h34" fill="none" stroke="#46546c" stroke-width="8"/>` + rc(338, 172, 66, 44, 'f2', 6) + tx(371, 200, '抽气机', 's w');
+        svg.innerHTML = g + gr(390, 66, earSVG) + tx(312, 34, '听到的响度', 'b') + rc(276, 46, 78, 18, 'f0', 5) + rc(278, 48, Math.max(2, 74 * air), 14, 'f2', 3) + tx(312, 92, air > .97 ? '罩内空气：满' : air < .06 ? '罩内空气：很少' : '罩内空气变少', 's') + tx(165, 248, '玻璃罩', 's'); return; }
+      if (task === 2) { let g = rc(0, 0, 440, 262, 'wall'); SPEED.forEach(([n, v, c], i) => { const y = 44 + i * 70, T = 1000 / v, k = clamp(tm / T, 0, 1), done = tm >= T && run; g += `<rect x="66" y="${y}" width="270" height="34" rx="8" fill="${c}"/>` + tx(33, y + 23, n, 'b') + [0, 1, 2, 3].map(j => { const x = 66 + 270 * k - j * 9; return x > 68 && k > 0 ? `<path d="M${F(x)} ${y + 4}v26" stroke="#d14f07" stroke-width="4" opacity="${1 - j * .22}"/>` : ''; }).join('') + tx(388, y + 23, done ? `${N(T, 2)} s` : '…', 'b ch'); }); svg.innerHTML = g + tx(66, 28, '敲这一端', 's', 'start') + tx(336, 28, '听这一端', 's', 'end') + tx(201, 250, `每条赛道 1000 m　已过 ${N(tm, 2)} s`, ''); return; }
+      const T = 2 * b.D / 340, x0 = 74, x1 = 330, k = tm / T, x = k < .5 ? x0 + (x1 - x0) * k * 2 : x1 - (x1 - x0) * (k * 2 - 1);
+      svg.innerHTML = '<rect width="440" height="262" fill="#bfe9ff"/><path d="M0 190q90-50 180-10t170 0v60H0z" fill="#a5e0c4"/><path d="M0 228h440v34H0z" fill="#6fce8f"/>' + cliff(330) + gr(46, 164, '<path d="M-10 40h9v26h-9zM3 40h9v26H3z" fill="#26324a"/><path d="M-14 44V20c0-9 6-12 15-12s15 3 15 12v24z" fill="#1f6fd0"/><circle cx="1" cy="-6" r="13" fill="#f6cfa8"/><path d="M-13-7C-14-21-6-23 1-23s16 3 14 15c-4-6-8-7-14-7s-10 2-14 8z" fill="#2b2230"/><circle cx="11" cy="-1" r="3" fill="#a2533a"/>') + (run && tm > 0 && k < 1 ? arcs(x - (k < .5 ? 20 : -20), 158, 1, k < .5 ? '#f2600c' : '#1f6fd0', k < .5 ? 1 : -1) : '') + rc(160, 14, 128, 46, 'fk', 9) + `<text x="224" y="47" text-anchor="middle" class="h w" style="font-size:25px">${tm.toFixed(1)} s</text>` + arr(80, 244, 326, 244, 'l') + tx(200, 224, '距离是多少？', 'b') + (k > 0 && k < 1 ? tx(224, 82, k < .5 ? '声音正传向山崖' : '回声正往回走', 's') : '');
+    };
+    loop(stage, dt => {
+      t += dt;
+      if (task === 0) { if (A > 0) { A *= Math.exp(-dt / 1.2); since += dt; if (A < .05) A = 0; } om += (-22 * Math.sin(th) - .5 * om) * dt; th += om * dt; if (th <= 0) { th = 0; om = A ? 1.6 + A * 2.2 : Math.abs(om) * .25; if (om < .05) om = 0; } draw(); if (hit === 1 && A === 0) { hit = 0; if (!api.ready_) api.say('声音自己停了。再敲一下，趁它还在响时用手按住。'); } }
+      else if (task === 1) { ding -= dt; if (ding < -.45 && !api.ready_) { ding = .3; Snd.play({ f: 1250, g: .5 * air ** 1.5, dur: .35, parts: [1, .3, .4] }); if (air < .06 && ++low === 2 && !seen) { seen = true; api.say('铃还在晃，声音却快听不见了。现在把空气放回去，再听一听。'); } if (seen && air > .96 && ++high === 2) { $('input', bn).disabled = true; api.ready(); } } draw(); }
+      else if (task === 2 && run === 1) { tm += dt / 2; if (tm >= 1000 / 340) { tm = 1000 / 340; run = 2; api.ready(); } draw(); }
+      else if (task === 3 && run === 1) { const T = 2 * b.D / 340; tm += dt; if (tm >= T) { tm = T; run = 2; Snd.play({ f: 330, g: .14, dur: .35, parts: [1, .5, .3] }); api.ready(); } draw(); }
+    });
+    b.go = i => {
+      task = i; run = 0; tm = 0;
+      bn.innerHTML = i === 0 ? btns([['soft', '轻敲'], ['hard', '重敲'], ['hold', '用手按住']]) : i === 1 ? '<input type="range" class="drive" min="0" max="100" value="0" aria-label="抽气：往右抽走空气，往左放回空气"><div class="ends"><span>放回空气</span><span>抽走空气</span></div>' : btns([['go', i === 2 ? '敲一下' : '喊一声']]);
+      const strike = a => () => { if (api.ready_) return; snd?.stop(); A = a; hit = 1; since = 0; om = 1.6 + a * 2.2; snd = Snd.play({ f: 440, g: a * .6, dur: 1.2 * Math.log(a / .05) }); $('.talk')?.replaceChildren(); };
+      on_(bn, 'soft', strike(.45)); on_(bn, 'hard', strike(1)); on_(bn, 'hold', () => { if (api.ready_) return; if (!A) return api.say('音叉现在没有响。先敲一下，再按住它。'); if (since < .9) return api.say('先别急着按，看看小球是怎么动的，再按住。'); A = 0; hit = 2; snd?.stop(); draw(); api.ready(); });
+      const r = $('input', bn); if (r) r.oninput = () => { if (api.ready_) return; air = 1 - .97 * r.value / 100; draw(); };
+      on_(bn, 'go', B => { if (run) return; run = 1; B.disabled = true; Snd.play(i === 2 ? { f: 900, g: .4, dur: .15, parts: [1, .4, .5] } : { f: 330, g: .55, dur: .4, parts: [1, .5, .3] }); }); draw();
+    };
+    return b;
+  }
+};
+
+/* 2 声音的特性 */
+const RL = { 9: 101, 6: 227, 4: 510 };
+LABS.wave = {
+  name: '拨尺子、调波形、猜乐器', ask: '有的声音尖，有的声音沉，有的响，有的轻。它们的波形差在哪里？',
+  tasks: [
+    { t: '把钢尺伸出不同的长度，各拨一次。', d: '三种长度都试。画面放慢了很多倍，好让你看清尺子的摆动。', tip: '比一比三次的波形：同样的时间里，谁的波更密？', fields: () => [{ label: '伸出越短，尺子振动', opts: ['越快', '越慢'], ans: 0 }, { label: '发出的声音', opts: ['越尖细', '越低沉'], ans: 0 }], after: '伸出越短，振动越快。每秒振动的次数叫频率，频率越高，音调越高，听起来越尖细。做真实验时要压紧桌边，听的是尺子振动的声音，不是它拍桌子的声音。' },
+    { t: '长度不变，轻拨、用力拨各一次。', d: '伸出 6 cm 不变。看尺子摆动的幅度，也看波形。', tip: '数一数两次波形各有几个完整的波，再比一比高矮。', fields: () => [{ label: '用力拨，尺子的振幅', opts: ['更大', '更小'], ans: 0 }, { label: '声音的响度', opts: ['更大', '更小'], ans: 0 }, { label: '声音的音调', opts: ['变高', '变低', '不变'], ans: 2, w: { 0: '更响不等于更高。两次波形的疏密一样吗？', 1: '两次波形的疏密一样吗？疏密决定音调。' } }], after: '振幅越大，响度越大。尺子伸出的长度没变，频率没变，所以音调不变。音调和响度是两件事。' },
+    { t: '调两个旋钮，让蓝色的波盖住橙色的波。', d: '一个旋钮管频率，一个管振幅。每动一下就会响一声。', after: '重合了。波的疏密由频率决定，对应音调；波的高矮由振幅决定，对应响度。以后看波形题，先数疏密，再比高矮。' },
+    { t: '三种乐器演奏同一个音，都听一遍。', d: '它们的音调一样，响度也调得差不多。看看波形哪里不同。', after: '疏密一样，高矮也一样，形状却不同。这种不同叫音色，由发声体的材料和结构决定。' },
+    { t: '蒙上眼睛：这是哪种乐器？', now: 1, d: '看波形，也可以再听一次。', tip: '和上一步三种波的形状对一对：光滑、圆润带小坎、还是尖尖的锯齿。', fields: b => [{ label: '发声的是', opts: b.names, ans: b.names.indexOf(b.who) }], after: b => `是${b.who}。闻其声就知道是谁，靠的就是音色。` }
+  ],
+  end: '音调由频率决定，响度由振幅决定，还和离声源远近有关，音色由材料和结构决定。看波形：疏密看音调，高矮看响度，形状看音色。',
+  mount(stage, api) {
+    const names = ['音叉', '竹笛', '小提琴'], b = { names, who: pick(names) }, [svg, bn] = stageOf(stage, 440, 290, '实验台'), goal = pick([[6, 4], [7, 2], [3, 5], [5, 3]]);
+    let task = 0, L = 9, a = 0, t = 0, amp = 1, last = null, kept = {}, seen = new Set(), n = 2, h = 1, hold = 0, ins = '音叉', touched = false, snd = null;
+    const screen = (y, hh, wv, cap) => scr(20, y, 400, hh) + wv + tx(30, y + 18, cap, 's', 'start');
+    const draw = () => {
+      if (task < 2) { const x0 = 170, w = L * 24, y = Math.sin(t * RL[L] / 9) * a * amp * 26, c = `M${x0} 84Q${F(x0 + w * .45)} ${F(84 + y * .15)} ${F(x0 + w)} ${F(84 + y)}`;
+        let g = rc(0, 0, 440, 290, 'wall') + rc(0, 90, x0, 26, 'desk2', 3) + rc(18, 116, 16, 34, 'fwood') + rc(130, 116, 16, 34, 'fwood') + rc(x0 - 104, 79, 104, 9, 'f4') + (a > .03 ? `<path d="M${x0} 84Q${x0 + w * .45} 84 ${x0 + w} ${F(84 - a * amp * 26)}M${x0} 84Q${x0 + w * .45} 84 ${x0 + w} ${F(84 + a * amp * 26)}" stroke="#9fb2c9" stroke-width="3" fill="none"/>` : '') + `<path d="${c}" fill="none" stroke="#46546c" stroke-width="9" stroke-linecap="round"/>` + gr(112, 72, '<path d="M-50-20h42q18 0 30 14l14 12q4 10-10 10H-2q-26 2-48-8z" fill="#f6cfa8" stroke="#a2683a" stroke-width="2"/>') + arr(x0, 134, x0 + w, 134) + ln(x0, 126, x0, 142) + tx(x0 + w / 2, 126, `伸出 ${L} cm`, 'b');
+        svg.innerHTML = g + screen(158, 120, last ? wave(26, 222, 388, last[1] * 20, RL[last[0]] / 50, 'l1') : '', last ? `约每秒振动 ${RL[last[0]]} 次　${last[1] > 1 ? '用力拨' : task ? '轻轻拨' : ''}` : '还没有声音'); return; }
+      if (task === 2) { svg.innerHTML = rc(0, 0, 440, 290, 'wall') + scr(20, 16, 400, 258) + wave(26, 145, 388, goal[1] * 22, goal[0], 'l2') + wave(26, 145, 388, h * 22, n, 'l1') + tx(32, 36, '橙色：目标', 'b ch', 'start') + tx(408, 36, '蓝色：你调的', 'b cm', 'end'); return; }
+      const one = task === 4 ? [['神秘乐器', b.who]] : names.map(k => [k, k]);
+      svg.innerHTML = rc(0, 0, 440, 290, 'wall') + (task === 4 ? scr(20, 60, 400, 170) + wave(26, 150, 388, 56, 4, 'l2', { parts: TONE[b.who] }) + tx(220, 44, '神秘乐器的波形', 'h') : one.map(([k], i) => scr(92, 12 + i * 92, 330, 82) + tx(46, 58 + i * 92, k, ins === k && seen.size ? 'b ch' : 'b') + (seen.has(k) ? wave(98, 53 + i * 92, 318, 29, 4, ins === k ? 'l2' : 'l1', { parts: TONE[k] }) : tx(257, 58 + i * 92, '还没听', 's'))).join(''));
+    };
+    loop(stage, dt => { t += dt; if (task < 2) { if (a > 0) { a *= Math.exp(-dt / .7); if (a < .02) a = 0; } draw(); } else if (task === 2 && !api.ready_ && touched) { if (n === goal[0] && h === goal[1]) { if ((hold += dt) > .5) { $$('input', bn).forEach(x => x.disabled = true); api.ready(); } } else hold = 0; } });
+    const slow = gap(650), pluck = () => { a = 1; t = 0; last = [L, amp]; snd?.stop(); snd = Snd.play({ f: RL[L], g: amp > 1 ? .8 : .28, dur: 1.2, parts: [1, .4, .2] }); };
+    b.go = i => {
+      task = i; a = 0; seen = new Set(); last = null;
+      if (i === 0) { amp = 1.6; bn.innerHTML = btns([[9, '伸出 9 cm'], [6, '伸出 6 cm'], [4, '伸出 4 cm']]); $$('.btn', bn).forEach(e => e.onclick = slow(() => { L = +e.dataset.b; pluck(); last[1] = 1.6; seen.add(L); $$('.btn', bn).forEach(x => x.classList.toggle('go', x === e)); if (seen.size === 3) setTimeout(() => task === 0 && api.ready(), 700); })); }
+      if (i === 1) { L = 6; bn.innerHTML = btns([['soft', '轻轻拨'], ['hard', '用力拨']]); [['soft', .7], ['hard', 2]].forEach(([k, v]) => on_(bn, k, slow(() => { amp = v; pluck(); seen.add(k); if (seen.size === 2) setTimeout(() => task === 1 && api.ready(), 700); }))); }
+      if (i === 2) { n = 2; h = 1; hold = 0; touched = false; bn.innerHTML = `<label class="knob"><b>频率</b><input type="range" class="drive" data-k="n" min="2" max="8" step="1" value="2"></label><label class="knob"><b>振幅</b><input type="range" class="drive" data-k="h" min="1" max="5" step="1" value="1"></label>`; $$('input', bn).forEach(r => r.oninput = () => { touched = true; r.dataset.k === 'n' ? n = +r.value : h = +r.value; hold = 0; Snd.play({ f: 110 * n, g: .12 * h, dur: .4 }); draw(); }); }
+      if (i === 3) { bn.innerHTML = btns(names.map(k => [k, k])); $$('.btn', bn).forEach(e => e.onclick = slow(() => { ins = e.dataset.b; seen.add(ins); snd?.stop(); snd = Snd.play({ f: 440, g: .45, dur: 1, parts: TONE[ins], keep: true }); draw(); if (seen.size === 3) setTimeout(() => task === 3 && api.ready(), 900); })); }
+      if (i === 4) { bn.innerHTML = btns([['again', '再听一次']]); on_(bn, 'again', slow(() => { snd?.stop(); snd = Snd.play({ f: 440, g: .45, dur: 1, parts: TONE[b.who], keep: true }); })); }
+      draw();
+    };
+    return b;
+  }
+};
+
+/* 3 声的利用 */
+LABS.use = {
+  name: '吹动火苗，再把海底“听”出来', ask: '声音看不见，却能让火苗跳舞，还能摸清上千米深的海底。它到底带来了什么？',
+  tasks: [
+    { t: '对着蜡烛放声音，小声、大声各一次。', d: '喇叭口正对火苗。手没有碰到蜡烛。', tip: '火苗被谁推动了？能推动东西，说明它带着什么？', fields: () => [{ label: '声音越响，火苗', opts: ['晃得越厉害', '越稳'], ans: 0 }, { label: '这说明声音能传递', opts: ['能量', '信息'], ans: 0, w: { 1: '火苗被推得晃动，不是听懂了什么。能让物体动起来的是哪一个？' } }], after: '声音能推动火苗，说明声能传递能量。超声波洗眼镜、击碎结石，都是在利用声的能量。' },
+    { t: '开船测海深：五处都发一次超声波。', d: '拖动小船，或点“左移”“右移”，每到一处就点“发超声波”。嘀声是仪器的提示音，超声波本身人听不到。', after: '五处的时间都有了。时间越长，海越深。把点连起来，海底的样子就画出来了。' },
+    { t: '算一算，★ 处的海有多深。', now: 1, d: '声音在海水中的速度取 1500 m/s。', tip: '图上的时间是超声波下去再回来的总时间，先除以 2。', fields: b => [{ label: '★ 处海深', v: b.t * 750, unit: 'm', traps: [[b.t * 1500, '这是超声波一去一回走的路程，海深只有一半。'], [b.t * 170, '超声波在海水里传播，速度要用 1500 m/s。']] }], after: b => `s = 1500 m/s × ${N(b.t, 1)} s ÷ 2 = ${N(b.t * 750)} m。这种装置叫声呐，也能用来找鱼群。蝙蝠夜里飞行靠的也是这个办法：回声定位。` },
+    { t: '分一分：它们利用声传递什么？', now: 1, tip: '想一想：是为了“知道”什么，还是为了“改变”什么？', fields: () => [['倒车雷达', 0], ['超声波洗眼镜', 1], ['B 超检查身体', 0], ['超声波击碎结石', 1]].map(([label, ans]) => ({ label, opts: ['信息', '能量'], ans, w: { [1 - ans]: ans ? '东西被洗掉、被击碎了，靠的是什么？' : '人从中知道了距离或身体里的情况，得到的是什么？' } })), after: '得到消息，是传递信息；让物体发生变化，是传递能量。' }
+  ],
+  end: '声能传递信息，也能传递能量。回声定位用的是信息，算距离时，记得时间要除以 2。',
+  mount(stage, api) {
+    const T = pick([[1.2, 1.6, 2, 1.4, 1], [1, 1.4, 1.2, 1.8, 2.2], [2, 1.6, .8, 1.2, 1.8]]), star = pick([0, 1, 3, 4]), b = { t: T[star] }, [svg, bn] = stageOf(stage, 440, 270, '实验台'), PX = i => 60 + i * 80, Y = s => 66 + s * 82;
+    let task = 0, power = 0, t = 0, x = 60, at = 0, go = 0, tm = 0, got = {}, seen = new Set(); const slow = gap(1300);
+    const draw = () => {
+      if (task === 0) { const s = power * (Math.sin(t * 13) * .7 + Math.sin(t * 21) * .3), f = 30 * s; svg.innerHTML = rc(0, 0, 440, 270, 'wall') + rc(0, 222, 440, 48, 'desk') + rc(0, 222, 440, 5, 'desk2') + rc(40, 92, 90, 130, 'f4', 10) + ci(85, 132, 28, 'f1s') + ci(85, 132, 15 + power * 3 * Math.abs(Math.sin(t * 40)), 'fk') + ci(85, 192, 15, 'f1s') + ci(85, 192, 7, 'fk') + (power ? arcs(140, 132, power) + arcs(186, 132, power * .7) : '') + rc(306, 162, 28, 60, 'f0', 4) + ln(320, 162, 320, 150, 'l') + `<path d="M308 146Q${F(308 + f * .3)} 118 ${F(320 + f + power * 14)} ${F(92 + Math.abs(s) * 12)}Q${F(334 + f * .4)} 120 332 146q-12 12-24 0z" fill="#ff9a1f"/><path d="M314 146Q${F(315 + f * .2)} 130 ${F(320 + f * .6 + power * 7)} ${F(116 + Math.abs(s) * 6)}Q328 132 326 146q-6 7-12 0z" fill="#ffe27a"/>` + tx(320, 250, '蜡烛', 's') + tx(85, 250, '喇叭', 's'); return; }
+      if (task < 3) { const all = Object.keys(got).length === 5, k = go ? tm / T[at] : 0, yb = 66 + (Y(T[at]) - 66) * (k < .5 ? k * 2 : 2 - k * 2);
+        let g = '<rect width="440" height="270" fill="#bfe9ff"/><rect y="56" width="440" height="214" fill="#4fb3e2"/><rect y="150" width="440" height="120" fill="#2f8fc9"/><path d="M0 56q14-7 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#fff" stroke-width="3"/>';
+        if (all) g += `<path d="M0 270V${F(Y(T[0]) - 6)}L${T.map((s, i) => `${PX(i)} ${F(Y(s))}`).join('L')}L440 ${F(Y(T[4]) + 4)}V270z" fill="#c79a5b"/><path d="M0 ${F(Y(T[0]) - 6)}L${T.map((s, i) => `${PX(i)} ${F(Y(s))}`).join('L')}L440 ${F(Y(T[4]) + 4)}" fill="none" stroke="#8a6432" stroke-width="4"/>`;
+        for (let i = 0; i < 5; i++) g += `<path d="M${PX(i)} 60V${got[i] ? F(Y(T[i])) : 84}" stroke="#fff" stroke-width="1.600" stroke-dasharray="4 5"/>` + (got[i] ? ci(PX(i), Y(T[i]), 6, 'f3') + `<rect x="${PX(i) - 25}" y="82" width="50" height="22" rx="6" fill="#fff"/>` + tx(PX(i), 98, `${T[i].toFixed(1)} s`, 'b') : '') + (i === star && task === 2 ? tx(PX(i), 126, '★', 'h w') : '');
+        if (go) g += [0, 1, 2].map(j => `<path d="M${PX(at) - 10 - j * 4} ${F(yb + (k < .5 ? -j * 9 : j * 9))}q${10 + j * 4} ${k < .5 ? 10 : -10} ${20 + j * 8} 0" fill="none" stroke="#ffe27a" stroke-width="4" opacity="${1 - j * .28}"/>`).join('');
+        svg.innerHTML = g + `<g class="drag" transform="translate(${F(x)} 56)"><rect x="-46" y="-50" width="92" height="66" fill="transparent"/><path d="M-36-10h72l-12 20h-50z" fill="#f2600c"/><path d="M-18-28h30v18h-30z" fill="#fff"/><path d="M-12-24h8v8h-8zM0-24h8v8H0z" fill="#1f6fd0"/><path d="M16-10v-32" stroke="#26324a" stroke-width="3"/><path d="M16-42l16 7-16 7z" fill="#1aa38c"/></g>` + (go ? rc(330, 8, 98, 32, 'fk', 8) + tx(379, 30, `${tm.toFixed(1)} s`, 'b w') : ''); return; }
+      svg.innerHTML = rc(0, 0, 440, 270, 'wall') + [['🚗', '倒车雷达'], ['👓', '洗眼镜'], ['🖥️', 'B 超检查'], ['💥', '击碎结石']].map(([e, n], i) => { const X = 20 + (i % 2) * 206, Y0 = 16 + (i >> 1) * 124; return rc(X, Y0, 194, 112, 'f0s', 14).replace('class="f0s"', 'fill="#fff" stroke="#8fb4dd" stroke-width="2"') + `<text x="${X + 97}" y="${Y0 + 62}" text-anchor="middle" style="font-size:44px">${e}</text>` + tx(X + 97, Y0 + 98, n, 'b'); }).join('');
+    };
+    const snap = () => { at = clamp(Math.round((x - 60) / 80), 0, 4); x = PX(at); draw(); }, move = d => { if (go || api.ready_) return; at = clamp(at + d, 0, 4); x = PX(at); draw(); };
+    dragX(svg, '.drag', () => x, v => { if (task !== 1 || go || api.ready_) return; if (v === null) return snap(); x = clamp(v, 40, 400); draw(); });
+    loop(stage, dt => { t += dt; if (task === 0) { if (power) power = Math.max(0, power - dt * .28 * (power > .5 ? 1.2 : .7)); draw(); } else if (task === 1 && go) { tm += dt; if (tm >= T[at]) { go = 0; got[at] = 1; Snd.play({ f: 1200, g: .2, dur: .12 }); const B = $('[data-b=go]', bn); if (B) B.disabled = false; if (Object.keys(got).length === 5) { draw(); return void api.ready(); } } draw(); } });
+    b.go = i => {
+      task = i; power = 0; bn.innerHTML = i === 0 ? btns([['soft', '小声放'], ['hard', '大声放']]) : i === 1 ? btns([['l', '← 左移'], ['go', '发超声波'], ['r', '右移 →']]) : '';
+      [['soft', .35, .2], ['hard', 1, .9]].forEach(([k, v, g]) => on_(bn, k, slow(() => { power = v; Snd.play({ f: 130, g, dur: 1.4, parts: [1, .5, .2], keep: true }); seen.add(k); if (seen.size === 2) setTimeout(() => task === 0 && api.ready(), 1200); })));
+      on_(bn, 'l', () => move(-1)); on_(bn, 'r', () => move(1)); on_(bn, 'go', B => { if (go || api.ready_) return; snap(); if (got[at]) return api.say('这一处测过了。把船开到还没有时间的地方。'); go = 1; tm = 0; B.disabled = true; Snd.play({ f: 1600, g: .2, dur: .1 }); });
+      draw();
+    };
+    return b;
+  }
+};
+
+/* 4 噪声的控制 */
+const STUFF = [['报纸', 6.1, '#e8e4d6'], ['泡沫板', 5.2, '#eef6ff'], ['海绵', 3.6, '#ffe27a'], ['羽绒服', 2.3, '#9db7ff']];
+LABS.quiet = {
+  name: '给吵闹的街角降噪', ask: '楼下的摩托车太吵，作业写不下去。有几处可以动手？',
+  tasks: [
+    { t: '听一听两种声音，比较波形。', d: '两个按钮都点一下。', tip: '一个有规律地重复，另一个找不到规律。', fields: () => [{ label: '电钻声的波形', opts: ['有规律', '杂乱无规律'], ans: 1 }, { label: '半夜大声放歌，对睡觉的邻居来说', opts: ['是噪声', '不是噪声'], ans: 0, w: { 1: '歌再好听，吵得人睡不着，对邻居来说还算动听吗？' } }], after: '物理学上，发声体做无规则振动发出的声音是噪声。从保护环境的角度看，凡是妨碍人们休息、学习和工作，或者干扰人们要听的声音，都是噪声。' },
+    { t: '把耳边的噪声降到 50 dB 以下。', d: '三种办法都可以开关，看看各能降多少。这里的读数是模拟的。', tip: '想一想每种办法动手的地方：摩托车上、半路上，还是耳朵上？', fields: () => { const o = ['声源处', '传播过程中', '人耳处'], f = (label, ans) => ({ label, opts: o, ans, w: Object.fromEntries([0, 1, 2].map(k => [k, '这个办法装在哪里？是声音刚出来的地方、半路上，还是耳朵上？'])) }); return [f('装消声器', 0), f('关上隔音窗', 1), f('戴耳罩', 2)]; }, after: '控制噪声就这三处：防止噪声产生、阻断噪声传播、防止噪声进入耳朵。哪种方便用哪种，也可以一起用。' },
+    { t: '做一个隔音盒，比比四种材料。', d: '闹钟放进盒子，盒壁里塞上同样厚的材料。每种材料点一次，小宇会走到刚好听不见的地方。', tip: '走了很远才听不见，说明声音漏出来得多。', fields: () => [{ label: '隔音效果最好的是', opts: STUFF.map(s => s[0]), ans: 3, w: { 0: '用报纸时，走得最远才听不见，声音漏出来最多。', 1: '看表里的距离，哪个最短？', 2: '看表里的距离，还有更短的吗？' } }, { label: '判断的依据是，听不见时的距离', opts: ['最短', '最长'], ans: 0 }], after: '距离越短，说明穿过盒壁漏出来的声音越小，隔音越好。表里的数是模拟的，真材料的结果会不一样，可以在家用真闹钟测一次。' },
+    { t: '这个实验怎样比才公平？', now: 1, tip: '只想知道“材料”的影响，别的条件就都不能变。', fields: () => [{ label: '每次闹钟的响度', opts: ['要相同', '可以不同'], ans: 0 }, { label: '每种材料的厚度', opts: ['要相同', '可以不同'], ans: 0 }], after: '每次只改变材料，其他条件保持不变，这叫控制变量法。以后做很多实验都要用到它。' }
+  ],
+  end: '噪声可以在三处控制：声源处、传播过程中、人耳处。人们用分贝（dB）表示声音强弱的等级，休息时最好不超过 50 dB。',
+  mount(stage, api) {
+    const b = {}, [svg, bn, tb] = stageOf(stage, 440, 270, '实验台'), WAY = [['a', '装消声器', 15], ['b', '关隔音窗', 20], ['c', '戴耳罩', 15]]; let task = 0, t = 0, seen = new Set(), on = {}, m = -1, dist = 0, walk = false, beep = 0, snd = null; const slow = gap(900);
+    const lv = () => 90 - WAY.reduce((s, [k, , d]) => s + (on[k] ? d : 0), 0);
+    const draw = () => {
+      if (task === 0) { svg.innerHTML = rc(0, 0, 440, 270, 'wall') + [['竹笛', '乐音', 'l1'], ['电钻', '噪声', 'l2']].map(([n, c, l], i) => scr(20, 16 + i * 124, 400, 112) + tx(32, 36 + i * 124, `${n}声`, 'b', 'start') + (seen.has(n) ? wave(26, 78 + i * 124, 388, 34, 5, l, i ? { rough: 1 } : { parts: TONE.竹笛 }) : tx(220, 78 + i * 124, '还没听', 's'))).join(''); return; }
+      if (task === 1) { const v = lv(), j = Math.sin(t * 50) * (on.a ? .6 : 1.6), k = v / 90; svg.innerHTML = '<rect width="440" height="270" fill="#c9ecff"/><rect y="214" width="440" height="56" fill="#77849a"/><path d="M0 214h440" stroke="#e9eef5" stroke-width="6"/>' + `<path d="M236 214V24h204v190z" fill="#ffd9a8"/><path d="M224 28L338-20l114 48z" fill="#d9623f"/><rect x="262" y="84" width="160" height="130" fill="#fff6e0"/><path d="M236 84h12v78h-12z" fill="${on.b ? '#5fb4ee' : '#fff'}" stroke="#46546c" stroke-width="3"/>` + (on.b ? ln(242, 84, 242, 162, 'l') : `<path d="M236 84l-24-10v78l24 10z" fill="#bfe6ff" stroke="#46546c" stroke-width="3"/>`) + gr(80, 212 + j * .5, `<circle cx="-32" r="17" fill="#1c2b45"/><circle cx="36" r="17" fill="#1c2b45"/><circle cx="-32" r="7" fill="#cbd5e3"/><circle cx="36" r="7" fill="#cbd5e3"/><path d="M-36-10l20-22h28l10-14h12l-6 12 14 20-14 12H-12z" fill="#e2493b"/><path d="M-30-34h30v8h-24z" fill="#26324a"/><path d="M20-48h16" stroke="#26324a" stroke-width="5" stroke-linecap="round"/><path d="M-14 6h-38" stroke="${on.a ? '#1aa38c' : '#7b8aa3'}" stroke-width="${on.a ? 13 : 7}" stroke-linecap="round"/>`) + arcs(130, 150, on.a ? .55 : 1) + (on.b ? arcs(262, 124, .3) : arcs(262, 124, on.a ? .55 : .85)) + gr(352, 170, `<rect x="-52" y="18" width="104" height="8" class="fwood"/><path d="M-20 18V0c0-10 8-14 20-14s20 4 20 14v18z" fill="#1f6fd0"/><circle cy="-32" r="17" fill="#f6cfa8"/><path d="M-18-32c-2-17 7-22 18-22s20 5 18 22c-4-8-10-9-18-9s-14 1-18 9z" fill="#2b2230"/>${v <= 50 ? '<path d="M-6-25q6 5 12 0" fill="none" stroke="#a2533a" stroke-width="2"/>' : '<path d="M-6-22q6-5 12 0" fill="none" stroke="#a2533a" stroke-width="2"/>'}${on.c ? '<path d="M-20-32a20 22 0 0 1 40 0" fill="none" stroke="#f2600c" stroke-width="5"/><rect x="-26" y="-38" width="11" height="17" rx="5" fill="#f2600c"/><rect x="15" y="-38" width="11" height="17" rx="5" fill="#f2600c"/>' : ''}<path d="M-14 12h28v6h-28z" fill="#fff" stroke="#8fb4dd"/>`) + rc(14, 14, 176, 54, 'f0', 9) + tx(24, 34, '传到耳朵里', 's', 'start') + tx(180, 46, `${v} dB`, v <= 50 ? 'h ck' : 'h ch', 'end') + `<rect x="24" y="52" width="156" height="8" rx="4" fill="#d5dfec"/><rect x="24" y="52" width="${F(156 * k)}" height="8" rx="4" fill="${v <= 50 ? '#1c7844' : '#f2600c'}"/>`; return; }
+      const s = STUFF[m]; svg.innerHTML = rc(0, 0, 440, 270, 'wall') + rc(0, 206, 440, 64, 'desk') + rc(0, 206, 440, 5, 'desk2') + `<rect x="18" y="120" width="96" height="86" rx="6" fill="${s ? s[2] : '#fff'}" stroke="#8a5a2c" stroke-width="5"/><rect x="36" y="138" width="60" height="62" rx="4" fill="#fff" stroke="#8a5a2c" stroke-width="2"/>` + gr(66, 172, '<circle r="19" fill="#e2493b"/><circle r="14" fill="#fff"/><path d="M0-9V0l6 5" fill="none" stroke="#26324a" stroke-width="3" stroke-linecap="round"/><circle cx="-13" cy="-19" r="7" fill="#ffc93c"/><circle cx="13" cy="-19" r="7" fill="#ffc93c"/>') + tx(66, 108, s ? `塞：${s[0]}` : '空盒子', 'b') + (walk ? arcs(122, 160, 1 - dist / (s[1] + 1)) : '') + gr(126 + dist * 42, 150, '<path d="M-10 34h9v22h-9zM3 34h9v22H3z" fill="#26324a"/><path d="M-13 36V16c0-8 5-12 14-12s14 4 14 12v20z" fill="#1aa38c"/><circle cx="1" cy="-9" r="13" fill="#f6cfa8"/><path d="M-13-10C-14-24-6-26 1-26s16 3 14 15c-4-6-8-7-14-7s-10 2-14 8z" fill="#2b2230"/>') + ln(126, 238, 420, 238, 'l') + [0, 1, 2, 3, 4, 5, 6, 7].map(i => ln(126 + i * 42, 232, 126 + i * 42, 244) + tx(126 + i * 42, 259, i === 7 ? '7 m' : i, 's')).join('') + (s ? tx(290, 40, walk ? '还听得见，再走远一点' : `${s[1].toFixed(1)} m 处刚好听不见`, 'b') : tx(290, 40, '先选一种材料', 'b'));
+    };
+    const table = () => tb.innerHTML = task < 2 ? '' : `<div class="scroll"><table><tr><th>材料</th>${STUFF.map(s => `<td>${s[0]}</td>`).join('')}</tr><tr><th>距离 / m</th>${STUFF.map(s => `<td>${seen.has(s[0]) || task === 3 ? s[1].toFixed(1) : ''}</td>`).join('')}</tr></table></div>`;
+    loop(stage, dt => { t += dt; if (task === 1) draw(); if (task === 2 && walk) { dist += dt * 2; if ((beep -= dt) <= 0) { beep = .32; Snd.play({ f: 1000, g: .4 * Math.max(0, 1 - dist / STUFF[m][1]) ** 2, dur: .16, parts: [1, .5, .3], keep: true }); } if (dist >= STUFF[m][1]) { dist = STUFF[m][1]; walk = false; seen.add(STUFF[m][0]); table(); $$('.btn', bn).forEach(x => x.disabled = false); if (seen.size === 4) { draw(); bn.innerHTML = ''; return void api.ready(); } } draw(); } });
+    b.go = i => {
+      task = i; seen = new Set(); if (i < 3) m = -1; dist = i === 3 ? dist : 0; bn.innerHTML = i === 0 ? btns([['竹笛', '听竹笛'], ['电钻', '听电钻']]) : i === 1 ? btns(WAY.map(w => [w[0], w[1]])) : i === 2 ? btns(STUFF.map((s, k) => [k, s[0]])) : '';
+      if (i === 0) $$('.btn', bn).forEach(e => e.onclick = slow(() => { const k = e.dataset.b; seen.add(k); snd?.stop(); snd = Snd.play(k === '竹笛' ? { f: 587, g: .4, dur: 1, parts: TONE.竹笛, keep: true } : { noise: true, g: .3, dur: 1, keep: true }); draw(); if (seen.size === 2) setTimeout(() => task === 0 && api.ready(), 800); }));
+      if (i === 1) $$('.btn', bn).forEach(e => { e.setAttribute('aria-pressed', false); e.onclick = () => { if (api.ready_) return; const k = e.dataset.b; on[k] = !on[k]; seen.add(k); e.classList.toggle('go', on[k]); e.setAttribute('aria-pressed', !!on[k]); Snd.play({ noise: true, g: .35 * 10 ** ((lv() - 90) / 20), dur: .5, keep: true }); draw(); if (lv() <= 50 && seen.size === 3) { $$('.btn', bn).forEach(x => x.disabled = true); api.ready(); } else if (seen.size === 3 || lv() > 50 && Object.values(on).filter(Boolean).length === 2) api.say(`现在 ${lv()} dB，还要降到 50 dB 以下。`); }; });
+      if (i === 2) $$('.btn', bn).forEach(e => e.onclick = () => { if (walk || api.ready_) return; m = +e.dataset.b; dist = 0; walk = true; $$('.btn', bn).forEach(x => { x.disabled = true; x.classList.toggle('go', x === e); }); beep = 0; });
+      table(); draw();
+    };
+    return b;
+  }
+};
+
+/* 讲解：每页 = 生活现象 → 道理 → 图 → 想一想 */
+LESS.s1 = [
+  { t: '声音是由振动产生的', life: '说话时把手指轻轻按在喉咙上，会觉得麻麻的。闭上嘴，那种感觉就没有了。',
+    html: `<p>声音是由物体的<b>振动</b>产生的。正在发声的物体叫<b>声源</b>，固体、液体、气体都能振动发声。</p><div class="key">振动停止，发声也停止。</div><p>振动太小看不清，就在旁边放小球、纸屑，让它们跳起来给你看。这叫<b>转换法</b>。</p><div class="trap">“振动停止，声音立刻消失”不对。停的是发声，已经传出去的声音还会继续传播，所以钟停了还能听到回声。</div>`,
+    fig: () => sv(440, 210, [['人说话', '声带', 80], ['敲鼓', '鼓面', 220], ['吹笛子', '管内空气', 360]].map(([a, c, x], i) => rc(x - 62, 14, 124, 178, 'f1s', 14) + [gr(x, 74, '<path d="M-24 30c-20-52-2-60 14-60 24 0 32 22 28 34l8 16-10 4v12c0 6-14 4-14 4v14h-26z" fill="#f6cfa8" stroke="#a2683a" stroke-width="2"/><path d="M-10 40h18M-10 48h18" stroke="#d14f07" stroke-width="3"/>'), gr(x, 66, '<path d="M-36 0v44c0 16 72 16 72 0V0z" fill="#e2493b"/><ellipse rx="36" ry="10" fill="#fff6e0" stroke="#8b3a22" stroke-width="3"/><path d="M-22-14q22-9 44 0M-16-24q16-7 32 0" fill="none" stroke="#d14f07" stroke-width="3"/>'), gr(x, 78, '<g transform="rotate(-18)"><rect x="-50" y="-7" width="100" height="14" rx="7" fill="#6fb244"/><circle cx="-34" r="3" fill="#24421a"/><circle cx="4" r="3" fill="#24421a"/><circle cx="18" r="3" fill="#24421a"/><circle cx="32" r="3" fill="#24421a"/></g><path d="M34-34q8 8 2 18" fill="none" stroke="#d14f07" stroke-width="3"/>')][i] + tx(x, 154, a, '') + tx(x, 178, c, 'b ch')).join(''), '说话靠声带振动，敲鼓靠鼓面振动，吹笛子靠管内空气振动'),
+    q: '蜜蜂飞过时嗡嗡响，是哪里在振动？', a: '翅膀。它每秒振动两三百次，带动空气发出声音。蜜蜂停下来，嗡嗡声也就停了。' },
+  { t: '声音的传播要靠介质', life: '宇航员在月球上面对面站着，也得用无线电说话。',
+    html: `<p>能传播声音的物质叫<b>介质</b>。固体、液体、气体都是介质，<b>真空不能传声</b>，月球表面几乎没有空气，所以听不到。</p><p>音叉振动时，把旁边的空气推得一密一疏，疏密相间的样子向四周传开，这就是<b>声波</b>。</p><div class="key">岸上的脚步声能吓跑鱼：水能传声。<br>隔着墙听到敲打声：固体能传声。</div><div class="trap">空气本身没有从声源跑到你耳边，跑过来的是振动的样子，也就是声波。</div>`,
+    fig: () => { let g = gr(52, 100, '<path d="M-12-52v44q0 14 12 14t12-14v-44" fill="none" stroke="#7b8aa3" stroke-width="8" stroke-linecap="round"/><path d="M0 6v42" stroke="#7b8aa3" stroke-width="8" stroke-linecap="round"/>'); for (let i = 0; i < 62; i++) { const x = 82 + i * 4.8, X = x + 9 * Math.sin((x - 82) / 74 * 2 * Math.PI); for (let j = 0; j < 6; j++) g += ci(X, 48 + j * 18 + (i % 2) * 8, 1.8, 'f1'); } return sv(440, 210, g + gr(412, 100, `<g transform="scale(-1 1)">${earSVG}</g>`) + tx(119, 184, '密', 'b ch') + tx(156, 184, '疏', 'b') + tx(193, 184, '密', 'b ch') + tx(230, 184, '疏', 'b') + tx(267, 184, '密', 'b ch') + tx(304, 184, '疏', 'b'), '音叉振动使空气形成疏密相间的声波，传到耳朵'); },
+    q: '用牙咬住吃饭的勺子，再敲勺子，声音是怎样传到你耳朵里的？', a: '振动经过勺子、牙齿、头骨传到听觉神经，这叫骨传导。有些耳机就是靠它工作的。' },
+  { t: '声音跑得有多快', life: '打雷时，总是先看到闪电，过一会儿才听到雷声。两者其实是同时发生的。',
+    html: `<p>声音每秒传播的距离叫<b>声速</b>。它和介质的<b>种类</b>有关，还和<b>温度</b>有关。</p><div class="key">15 ℃ 的空气中：340 m/s<br>常温的水中：约 1500 m/s<br>钢铁中：约 5200 m/s</div><p>一般说来，固体中最快，液体中慢些，气体中最慢。光比声音快得多，所以先见闪电，后闻雷声。</p><div class="trap">声速的大小和声音响不响、高不高都没有关系。大喊一声和小声说话，在空气里跑得一样快。</div>`,
+    fig: () => sv(440, 210, [['空气 15 ℃', 340], ['软木', 500], ['水', 1500], ['冰', 3230], ['铁', 5200]].map(([n, v], i) => tx(92, 36 + i * 38, n, 'b', 'end') + rc(104, 20 + i * 38, v / 5200 * 252, 24, i === 1 ? 'f2' : 'f1', 5) + tx(112 + v / 5200 * 252, 37 + i * 38, `${v} m/s`, '', 'start')).join(''), '几种物质中的声速比较'),
+    q: '看到闪电后 3 s 听到雷声，打雷的地方离你多远？', a: '光传过来几乎不花时间。s = 340 m/s × 3 s = 1020 m，大约 1 km。这里声音只走了一趟，不用除以 2。' },
+  { t: '回声：声音碰壁又回来', life: '对着山谷大喊，过一会儿山谷“答应”你。在教室里喊，却听不到回声。',
+    html: `<p>声音在传播中遇到障碍物会反射回来，形成<b>回声</b>。</p><p>回声比原来的声音晚到 <b>0.1 s 以上</b>，人耳才能把它们分开。声速按 340 m/s 算，0.1 s 走 34 m，来回各一半，所以障碍物至少要在约 <b>17 m</b> 外。</p><div class="key" style="font-size:20px">s = ${fr('v 声 × t', 2)}</div><p>这个公式要求人喊完后站在原地。人或车在动，就要先画图再算。</p><div class="trap">教室里也有回声，只是和原来的声音混在一起，听起来更响亮。</div>`,
+    fig: () => sv(440, 210, '<rect width="440" height="210" rx="12" fill="#e3f4ff"/><path d="M0 178h440v32H0z" fill="#6fce8f"/><rect x="356" y="30" width="34" height="148" fill="#b98a6a"/><path d="M356 60h34M356 90h34M356 120h34M356 150h34" stroke="#8a6148" stroke-width="2"/>' + gr(50, 128, '<path d="M-14 50V24c0-9 6-12 15-12s15 3 15 12v26z" fill="#1f6fd0"/><circle cx="1" cy="-3" r="13" fill="#f6cfa8"/><path d="M-13-4C-14-18-6-20 1-20s16 3 14 15c-4-6-8-7-14-7s-10 2-14 8z" fill="#2b2230"/>') + arr(76, 78, 346, 78, 'l2') + arr(346, 116, 76, 116, 'l1') + tx(211, 66, '去：走 17 m', 'b ch') + tx(211, 138, '回：再走 17 m', 'b cm') + tx(211, 164, '一共 34 m，正好用 0.1 s', 'b'), '人到墙 17 米，声音来回 34 米用 0.1 秒'),
+    q: '对着高墙喊，1 s 后听到回声，墙离你多远？', a: 's = 340 m/s × 1 s ÷ 2 = 170 m。1 s 是去和回两趟的时间。' }];
+CARDS.s1 = [{ t: '声音的产生', f: '振动 → 发声', d: '振动停止，发声停止。固体、液体、气体都能当声源。' }, { t: '声音的传播', f: '需要介质，真空不行', d: '罩子抽气时声音变小，再推理得出真空不能传声。' }, { t: '声速', f: 'v 固 > v 液 > v 气', d: '这是一般情况，软木是例外。15 ℃ 空气中是 340 m/s。' }, { t: '回声测距', f: `s = ${fr('v 声 × t', 2)}`, d: 't 是来回的总时间，喊完要站在原地。空气中至少离约 17 m 才分得清回声。', eg: '2 s 听到回声：340 × 2 ÷ 2 m = 340 m' }];
+
+// 上下两个示波器屏幕，波的中线在 74 和 198
+const two = (a, b, ca, cb, label) => sv(440, 252, [8, 132].map(y => `<rect x="16" y="${y}" width="408" height="112" rx="9" fill="#f2f8ff" stroke="#8fb4dd" stroke-width="2"/>` + ln(22, y + 66, 418, y + 66, 'grid')).join('') + a + b + tx(28, 25, ca, 'b cm', 'start') + tx(28, 149, cb, 'b ch', 'start'), label);
+LESS.s2 = [
+  { t: '音调：声音的高低', life: '蚊子的声音又尖又细，老牛的叫声又低又沉。差的是音调。',
+    html: `<p>声音的高低叫<b>音调</b>。每秒振动的次数叫<b>频率</b>，单位是<b>赫兹（Hz）</b>。</p><div class="key">频率越高，音调越高，听起来越尖细。<br>频率越低，音调越低，听起来越低沉。</div><p>弦乐器的弦越短、越细、绷得越紧，振动越快，音调越高。管乐器里的空气柱越短，音调越高。</p><div class="trap">“高声喧哗”的“高”说的是响度大。“男低音”“女高音”的“低”“高”说的才是音调。</div>`,
+    fig: () => two(wave(22, 74, 396, 30, 4, 'l1'), wave(22, 198, 396, 30, 9, 'l2'), '频率低，音调低', '频率高，音调高', '相同时间内，波越密，频率越高'),
+    q: '一个音叉 2 s 振动 512 次，频率是多少？', a: '512 ÷ 2 = 256，频率是 256 Hz，意思是每秒振动 256 次。' },
+  { t: '人能听到的范围', life: '狗突然竖起耳朵，你却什么也没听见。它听到了你听不到的声音。',
+    html: `<p>大多数人能听到 <b>20 Hz 到 20000 Hz</b> 的声音。</p><ul><li>高于 20000 Hz 的叫<b>超声波</b>，蝙蝠、海豚能发出和听到。</li><li>低于 20 Hz 的叫<b>次声波</b>，地震、火山喷发、海啸时会产生，大象用它和远处的同伴联系。</li></ul><div class="trap">人听不到超声波和次声波，不是因为它们太轻，而是频率超出了人耳的范围。它们也是声音，在空气里的速度和平常的声音一样。</div>`,
+    fig: () => sv(440, 180, rc(20, 66, 90, 48, 'f3', 0) + rc(110, 66, 220, 48, 'f1', 0) + rc(330, 66, 90, 48, 'f2', 0) + tx(65, 96, '次声波', 'b') + tx(220, 96, '人能听到', 'h w') + tx(375, 96, '超声波', 'b') + ln(110, 56, 110, 124) + ln(330, 56, 330, 124) + tx(110, 144, '20 Hz', 'b') + tx(330, 144, '20000 Hz', 'b') + tx(65, 48, '大象、地震', 's') + tx(375, 48, '蝙蝠、海豚', 's') + tx(150, 171, '频率越来越高', 's', 'start') + arr(240, 166, 330, 166), '人耳听觉范围是 20 到 20000 赫兹'),
+    q: '蝴蝶飞过时每秒扇翅约 6 次，你能听到吗？', a: '听不到。6 Hz 低于 20 Hz，是次声波。蜜蜂每秒两三百次，在范围里，所以听得见。' },
+  { t: '响度：声音的强弱', life: '同一面鼓，轻敲是“咚”，用力敲是“咚！”。鼓没换，声音却响了。',
+    html: `<p>声音的强弱叫<b>响度</b>。振动的幅度叫<b>振幅</b>。</p><div class="key">振幅越大，响度越大。</div><p>响度还和<b>离声源的远近</b>有关：越远，声音越分散，听起来越小。喇叭筒能减少声音的分散，所以听起来更响。</p><div class="trap">调大音箱的音量，变的是响度，音调不变。看波形时，变高变矮的是响度，变密变疏的是音调。</div>`,
+    fig: () => two(wave(22, 74, 396, 14, 5, 'l1'), wave(22, 198, 396, 42, 5, 'l2'), '振幅小，响度小', '振幅大，响度大', '疏密相同，波越高，响度越大'),
+    q: '“震耳欲聋”和“轻声细语”说的是声音的什么特性？', a: '都是响度。前一个响度大，后一个响度小。' },
+  { t: '音色：听声音认人', life: '电话里一声“喂”，你就知道是妈妈，不用看名字。',
+    html: `<p>不同的物体发出的声音，即使音调和响度都相同，听起来也不一样，这就是<b>音色</b>不同。</p><div class="key">音色由发声体的<b>材料</b>和<b>结构</b>决定。</div><p>敲一敲瓷碗，好的声音清脆，有裂缝的声音沙哑，因为结构变了，音色也就变了。</p><div class="trap">波形的疏密、高矮都一样，只有形状不同，说明音色不同。</div>`,
+    fig: () => sv(440, 270, ['音叉', '竹笛', '小提琴'].map((k, i) => scr(92, 10 + i * 86, 332, 76) + tx(46, 53 + i * 86, k, 'b') + wave(98, 48 + i * 86, 320, 28, 4, ['l1', 'l2', 'l1'][i], { parts: TONE[k] })).join(''), '音叉、竹笛、小提琴同一个音的示意波形'),
+    q: '口技演员学鸟叫，学得像不像，主要看哪个特性？', a: '音色。音调和响度容易调，难的是连“味道”都一样。' }];
+CARDS.s2 = [{ t: '音调', f: '看频率', d: '频率越高，音调越高。波形越密，音调越高。', eg: '尖细、低沉，说的是音调' }, { t: '响度', f: '看振幅和远近', d: '振幅越大、离得越近，响度越大。波形越高，响度越大。', eg: '震耳欲聋，说的是响度' }, { t: '音色', f: '看材料和结构', d: '能分清是谁、是什么乐器，靠音色。波形的形状不同。' }, { t: '听觉范围', f: '20 Hz ～ 20000 Hz', d: '高于的是超声波，低于的是次声波，人都听不到。' }];
+
+LESS.s3 = [
+  { t: '声能传递信息', life: '医生用听诊器听一听，就知道心脏跳得好不好。声音把身体里的情况带了出来。',
+    html: `<p>从声音里得到了消息，就是利用声传递<b>信息</b>。</p><ul><li>听雷声，知道可能要下雨</li><li>敲一敲西瓜，判断熟没熟</li><li>铁路工人敲铁轨，听出螺栓松没松</li><li>B 超，用超声波看清身体里的情况</li></ul><div class="key">问自己一句：是不是因此<b>知道</b>了什么？</div><div class="trap">B 超用的是超声波，不是 X 光，也不是“高音”。人听不到它。</div>`,
+    fig: () => sv(440, 200, [['🩺', '听心跳', '身体好不好'], ['🍉', '敲西瓜', '熟没熟'], ['⛈️', '听雷声', '要下雨了']].map(([e, a, c], i) => rc(10 + i * 144, 12, 132, 174, 'f1s', 14) + `<text x="${76 + i * 144}" y="82" text-anchor="middle" style="font-size:48px">${e}</text>` + tx(76 + i * 144, 128, a, 'b') + tx(76 + i * 144, 160, c, 'ch')).join(''), '听诊、敲西瓜、听雷声都从声音中得到信息'),
+    q: '渔民用声呐找鱼群，利用声传递的是什么？', a: '信息。超声波碰到鱼群反射回来，渔民由此知道鱼在哪里、有多深。' },
+  { t: '声能传递能量', life: '眼镜放进水槽，按下开关，几分钟后缝里的灰尘都出来了，没有人去擦它。',
+    html: `<p>声音能让别的物体动起来、碎开来，说明声能传递<b>能量</b>。</p><ul><li>超声波清洗钟表、眼镜</li><li>超声波击碎体内的结石</li><li>大喇叭前的火苗会晃动</li></ul><div class="key">问自己一句：是不是有东西因此<b>改变</b>了？</div><div class="trap">同样是医院里的超声波，做 B 超是得到信息，碎结石是传递能量。看用途，不看是哪种声。</div>`,
+    fig: () => sv(440, 210, rc(60, 80, 320, 100, 'f0', 10) + `<path d="M64 104q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0 32 0v64q0 8-8 8H72q-8 0-8-8z" fill="#a9dcf5"/>` + gr(220, 134, '<circle cx="-34" r="24" fill="#fff" fill-opacity=".6" stroke="#26324a" stroke-width="5"/><circle cx="34" r="24" fill="#fff" fill-opacity=".6" stroke="#26324a" stroke-width="5"/><path d="M-10-4q10-8 20 0M-58-6l-18-12M58-6l18-12" fill="none" stroke="#26324a" stroke-width="5"/>') + arcs(76, 142, 1) + arcs(364, 142, 1, '#f2600c', -1) + [[150, 156], [172, 112], [270, 160], [292, 116], [222, 114], [218, 160]].map(([x, y]) => ci(x, y, 3, 'f4')).join('') + tx(220, 44, '超声波让水剧烈振动，把灰尘震下来', 'b') + tx(220, 202, '超声波清洗机', 's'), '超声波清洗眼镜'),
+    q: '碗口绷一层薄膜，撒上米粒，不碰到音箱。音乐一响，米粒就跳起来。这说明什么？', a: '声音通过空气传到薄膜，让薄膜振动，推动了米粒，说明声能传递能量。' },
+  { t: '回声定位和测距', life: '蝙蝠在黑洞里飞，从不撞墙。它一边飞一边发出超声波，靠耳朵“看路”。',
+    html: `<p>发出声波，再接收反射回来的声波，由方向和时间就能知道目标在哪里，这叫<b>回声定位</b>。声呐、倒车雷达都用了这个办法。</p><div class="key" style="font-size:20px">s = ${fr('v × t', 2)}</div><p>在海水中 v 取约 1500 m/s，在空气中取 340 m/s。</p><div class="trap">先看清题目给的时间：是“来回的总时间”，要除以 2；是“从发出到碰到海底”，就不用除。</div>`,
+    fig: () => sv(440, 220, '<rect width="440" height="220" rx="12" fill="#bfe9ff"/><rect y="50" width="440" height="170" fill="#4fb3e2"/><path d="M0 220v-34q110-22 220-8t220-6v48z" fill="#c79a5b"/>' + gr(130, 50, '<path d="M-50-14h100l-16 26h-68z" fill="#f2600c"/><path d="M-24-36h42v22h-42z" fill="#fff"/>') + arr(118, 70, 118, 172, 'l2') + arr(146, 172, 146, 70, 'l1') + tx(104, 124, '去', 'b', 'end') + tx(160, 124, '回', 'b', 'start') + rc(222, 78, 204, 72, 'f0', 10) + tx(324, 106, '总时间 2 s', 'b') + tx(324, 134, '1500 × 2 ÷ 2 = 1500 m', 'b ch'), '船用声呐测海深'),
+    q: '人们能用声呐测地球到月球的距离吗？', a: '不能。地球和月球之间基本是真空，声音传不过去。' }];
+CARDS.s3 = [{ t: '传递信息', f: '知道了什么', d: 'B 超、声呐、倒车雷达、听诊器、敲西瓜。' }, { t: '传递能量', f: '改变了什么', d: '超声波清洗、碎石、雕刻，火苗晃动。' }, { t: '回声测距', f: `s = ${fr('v × t', 2)}`, d: 't 是一来一回的总时间，发出和接收在同一个地方。', eg: '海水中 4 s：1500 × 4 ÷ 2 m = 3000 m' }, { t: '超声波的特点', f: '方向性好，穿透能力强', d: '容易得到较集中的声能，所以测距、清洗、碎石常用它。' }];
+
+LESS.s4 = [
+  { t: '什么样的声音是噪声', life: '你喜欢的歌，在同桌背书时外放，对同桌来说就是噪声。',
+    html: `<p><b>从物理学看：</b>发声体做<b>无规则振动</b>发出的声音叫噪声，波形杂乱无章。</p><p><b>从环境保护看：</b>凡是妨碍人们正常休息、学习和工作的声音，以及对人们要听的声音产生干扰的声音，都是噪声。</p><div class="trap">好听的音乐也能成为噪声。判断时看两点：题目问的是波形，还是有没有妨碍别人。</div>`,
+    fig: () => two(wave(22, 74, 396, 30, 5, 'l1', { parts: TONE.竹笛 }), wave(22, 198, 396, 38, 5, 'l2', { rough: 1 }), '乐音：有规律', '噪声：杂乱无规律', '乐音和噪声的波形'),
+    q: '半夜隔壁弹钢琴，弹得很好听，这算噪声吗？', a: '对想睡觉的人来说算。它妨碍了休息，从环境保护的角度看就是噪声。' },
+  { t: '用分贝表示强弱的等级', life: '手机上装一个测声音的软件，教室里安静时三四十，课间能到七八十。',
+    html: `<p>人们用<b>分贝（dB）</b>作单位，表示声音强弱的等级。0 dB 是人刚能听到的最微弱的声音。</p><div class="key">保证休息和睡眠：不超过 50 dB<br>保证工作和学习：不超过 70 dB<br>保护听力：不超过 90 dB</div><div class="trap">0 dB 不是没有声音，只是弱到人耳刚刚能听见。分贝说的是强弱，不是高低，高低用赫兹。</div><p>声音越强、待得越久，听力越容易受伤。戴耳机时音量别开太大，也别连着听太久。</p>`,
+    fig: () => sv(440, 210, [[0, 50, '#6fce8f', '休息睡眠'], [50, 70, '#ffd36b', '工作学习'], [70, 90, '#ffa65c', '影响学习'], [90, 120, '#e2493b', '损伤听力']].map(([a, c, f, n], i) => `<rect x="${20 + a * 3.33}" y="80" width="${(c - a) * 3.33}" height="46" fill="${f}"/>` + (i < 1 ? tx(20 + (a + c) / 2 * 3.33, 109, n, 'b') : '')).join('') + [0, 50, 70, 90].map(v => ln(20 + v * 3.33, 72, 20 + v * 3.33, 134) + tx(20 + v * 3.33 + (v ? 0 : 6), 154, v, 'b')).join('') + tx(420, 154, 'dB', 'b', 'end') + tx(186, 46, '睡觉的上限', 's', 'end') + arr(186, 50, 186, 70) + tx(253, 26, '学习的上限', 's') + arr(253, 32, 253, 70) + tx(326, 46, '护耳的上限', 's', 'start') + arr(320, 50, 320, 70) + tx(220, 190, '越往右，声音越强，对人的影响越大', ''), '分贝等级和三个界限'),
+    q: '教室里测得 62 dB，适合学习吗？适合午睡吗？', a: '62 dB 低于 70 dB，可以学习；高于 50 dB，午睡会受影响。' },
+  { t: '在三个地方控制噪声', life: '同样怕吵，有人关窗，有人戴耳塞，有人去请楼上小声点。',
+    html: `<p>声音从产生到被听见，要经过三步，在哪一步动手都行：</p><ol><li><b>声源处：</b>防止噪声产生。装消声器、禁止鸣笛、调小音量。</li><li><b>传播过程中：</b>阻断噪声传播。关窗、隔音墙、植树。</li><li><b>人耳处：</b>防止噪声进入耳朵。戴耳塞、耳罩。</li></ol><div class="trap">看装在哪里，不看名字。摩托车的消声器装在排气管上，属于声源处；马路边的隔音板在半路上，属于传播过程中。</div>`,
+    fig: () => sv(440, 190, [['声源处', '装消声器', 'f2s', '🏍️'], ['传播过程中', '隔音墙', 'f1s', '🧱'], ['人耳处', '戴耳塞', 'fgs', '👂']].map(([a, c, f, e], i) => rc(10 + i * 150, 20, 120, 150, f, 14) + `<text x="${70 + i * 150}" y="80" text-anchor="middle" style="font-size:40px">${e}</text>` + tx(70 + i * 150, 118, a, 'b') + tx(70 + i * 150, 148, c, '')).join('') + arr(132, 95, 156, 95, 'l2') + arr(282, 95, 306, 95, 'l2'), '控制噪声的三个环节'),
+    q: '学校附近的路口立着“禁止鸣笛”的牌子，是在哪里控制噪声？', a: '声源处。喇叭不响，噪声就没有产生。' },
+  { t: '动手做一个隔音的房间', life: '录音棚的门又厚又重，窗子有好几层玻璃。关上门，外面的车声就听不见了。',
+    html: `<p>想知道哪种材料隔音好，可以这样做：</p><ol><li>找一个闹钟当声源，放进盒子里。</li><li>盒壁塞上一种材料，让人从盒子旁向外走，记下刚好听不见时的距离。</li><li>换另一种材料，再测。</li></ol><div class="key">只改变材料，闹钟的响度、材料的厚度、听的人都不变。这叫控制变量法。</div><p>距离越短，说明漏出来的声音越小，隔音越好。</p><div class="trap">每种材料要多测几次。只测一次，走神或一阵风就会影响结果。</div>`,
+    fig: () => sv(440, 200, rc(30, 50, 120, 110, 'f3', 8) + rc(52, 72, 76, 66, 'f0', 4) + `<text x="90" y="118" text-anchor="middle" style="font-size:36px">⏰</text>` + arcs(156, 104, .7) + gr(330, 92, '<path d="M-14 66V28c0-9 6-12 15-12s15 3 15 12v38z" fill="#1aa38c"/><circle cx="1" cy="0" r="14" fill="#f6cfa8"/><path d="M-14-1C-15-16-6-18 1-18s17 3 15 16c-4-6-9-8-15-8s-11 2-15 9z" fill="#2b2230"/>') + ln(150, 172, 330, 172) + ln(150, 164, 150, 180) + ln(330, 164, 330, 180) + tx(240, 194, '刚好听不见时的距离', 'b') + tx(90, 36, '夹层里塞材料', 'b'), '隔音盒实验'),
+    q: '为什么每次都要由同一个人来听？', a: '每个人的听力不一样。换了人，就分不清距离变化是材料造成的，还是耳朵造成的。' }];
+CARDS.s4 = [{ t: '噪声', f: '无规则振动', d: '从环保角度看，妨碍休息、学习和工作的声音都是噪声。' }, { t: '三个界限', f: '50、70、90 dB', d: '依次保证睡眠、保证学习、保护听力。' }, { t: '三处控制', f: '声源、传播、人耳', d: '先看措施用在哪里，再判断是哪一处。' }, { t: '隔音实验', f: '距离越短，隔音越好', d: '控制声源的响度、材料的厚度和听的人不变。' }];
+
+/* 能换数字、换情景的题。能算的都写 check：换一种算法再算一遍 */
+const pickOne = (id, name, op, list, tell, say) => G(id, name, list.map((_, i) => [i]), ([i]) => { const [s, a, why] = list[i]; return { story: s, fields: [{ label: tell, opts: op, ans: a, w: Object.fromEntries(op.map((_, k) => [k, say[k]])) }], steps: why.steps || [{ say: say.ask, show: say.how }], work: [why.w || why, `答案：<b>${op[a]}</b>`] }; });
+
+G('med', '声音走一段路要多久', [['空气', 340, 1700], ['空气', 340, 1020], ['空气', 340, 680], ['水', 1500, 3000], ['水', 1500, 4500], ['水', 1500, 750], ['钢铁', 5200, 10400], ['钢铁', 5200, 2600]], ([m, v, s]) => ({ story: `声音在${m}中的速度取 ${v} m/s。声音在${m}中传播 ${s} m，需要多长时间？`, fields: [{ label: '时间', v: R(s / v), unit: 's', traps: [[R(v / s, 6), '除反了。时间等于路程除以速度。'], [R(s / v / 2), '这里声音只走一趟，没有回来，不用除以 2。']] }],
+  steps: [{ say: '已知路程和速度，求时间。', show: 't = s ÷ v。' }, { say: '声音走的是一趟还是来回？', show: `只走一趟，列式：${s} m ÷ ${v} m/s。` }], work: [`已知：s = ${s} m，v = ${v} m/s　　求：t`, `解：由 v = ${fr('s', 't')} 得 t = ${fr('s', 'v')} = ${fr(s + ' m', v + ' m/s')} = <b>${N(s / v)} s</b>`] }), ([, v, s]) => { let t = 0, x = 0; while (x < s - 1e-6) { x += v / 100; t++; } return [t / 100]; });
+
+G('thunder', '打雷的地方有多远', [[2], [3], [4], [5], [6], [8]], ([t]) => ({ story: `看到闪电后 ${t} s 听到雷声。声速取 340 m/s，光传播的时间不计，打雷的地方离你多远？`, fields: [{ label: '距离', v: 340 * t, unit: 'm', traps: [[170 * t, '不用除以 2。雷声是从打雷处直接传过来的，只走了一趟。'], [R(340 / t), '求路程要用乘法：速度乘时间。']] }],
+  steps: [{ say: '闪电和雷声同时产生，光几乎一下子就到了。', show: `所以雷声在路上走了 ${t} s。` }, { say: '雷声是走一趟，还是一来一回？', show: `一趟，列式：340 m/s × ${t} s。` }], work: ['解：由 v = ' + fr('s', 't') + ' 得 s = vt', `= 340 m/s × ${t} s = <b>${340 * t} m</b>`, `答：打雷的地方离我约 ${340 * t} m。`], warn: '只有回声才除以 2。雷声不是回声。' }), ([t]) => { let s = 0; for (let i = 0; i < t * 10; i++) s += 34; return [s]; });
+
+G('echo', '回声测距离', [[1], [1.5], [2], [2.4], [3], [0.8], [4]], ([t]) => ({ story: `小宇站在原地，对着山崖大喊一声，${t} s 后听到回声。声速取 340 m/s，他离山崖多远？`, fields: [{ label: '距离', v: R(170 * t), unit: 'm', traps: [[R(340 * t), '这是声音去和回一共走的路程。人到山崖只有一半。'], [R(680 * t), '应该除以 2，不是乘 2。']] }], fig: sv(440, 150, '<rect width="440" height="150" rx="12" fill="#e3f4ff"/><path d="M0 124h440v26H0z" fill="#6fce8f"/><path d="M372 124V22q20-14 36 0t32 2v100z" fill="#8d7a68"/>' + gr(40, 78, '<path d="M-12 46V24c0-8 5-11 13-11s13 3 13 11v22z" fill="#1f6fd0"/><circle cx="1" cy="0" r="12" fill="#f6cfa8"/><path d="M-12-1C-13-14-6-15 1-15s15 2 13 14c-4-6-7-7-13-7s-9 2-13 7z" fill="#2b2230"/>') + arr(66, 56, 362, 56, 'l2') + arr(362, 86, 66, 86, 'l1') + tx(214, 46, '喊声传过去', 'b ch') + tx(214, 108, '回声传回来', 'b cm'), '喊声传到山崖再返回'),
+  steps: [{ say: '听到回声时，声音已经走了去和回两趟。', show: `走一趟只用 ${t} s 的一半。` }, { say: '先算总路程，再除以 2。', show: `列式：340 m/s × ${t} s ÷ 2。` }], work: [`解：声音走的总路程 s<sub>总</sub> = vt = 340 m/s × ${t} s = ${N(340 * t)} m`, `人到山崖 s = ${fr('s<sub>总</sub>', 2)} = <b>${N(170 * t)} m</b>`, `答：他离山崖 ${N(170 * t)} m。`] }), ([t]) => [340 * (t / 2)]);
+
+G('pipe', '敲一下，听到两声', [[884], [1768], [1326], [442]], ([L]) => { const a = R(L / 340), f = R(L / 5200, 5), d = R(a - f, 5); return { story: `在一根长 ${L} m 的空钢管一端敲一下，在另一端能听到两声。声音在钢中的速度取 5200 m/s，在空气中取 340 m/s。两声各用了多长时间传到？相隔多久？`, fields: [{ label: '从钢管传来', v: f, tol: .001, unit: 's', traps: [[a, '这是从空气传来的时间。钢中的速度是 5200 m/s。']] }, { label: '从空气传来', v: a, tol: .001, unit: 's', traps: [[f, '这是从钢管传来的时间。空气中的速度是 340 m/s。']] }, { label: '两声相隔', v: d, tol: .006, unit: 's', traps: [[R(a + f, 5), '相隔多久要用减法，不是加法。']] }],
+  steps: [{ say: '为什么有两声？声音走了两条路。', show: '一条走钢管，一条走管里的空气，路程相同，速度不同。' }, { say: '各用 t = s ÷ v 算出时间，再相减。', show: `列式：${L} ÷ 340 减去 ${L} ÷ 5200。` }], work: [`t<sub>钢</sub> = ${fr(L + ' m', '5200 m/s')} = <b>${N(f)} s</b>`, `t<sub>空</sub> = ${fr(L + ' m', '340 m/s')} = <b>${N(a)} s</b>`, `Δt = ${N(a)} s − ${N(f)} s = <b>${N(d)} s</b>`], warn: '如果管里装满水，就能听到三声：钢管、水、空气先后传来。' }; }, ([L]) => [L / 5200, L / 340, L * (5200 - 340) / (5200 * 340)]);
+
+G('freq', '算频率，和人耳的范围比', [['一只蝴蝶 5 s 扇动翅膀 30 次', 30, 5], ['一只蜜蜂 2 s 扇动翅膀 600 次', 600, 2], ['一只蚊子 3 s 扇动翅膀 1800 次', 1800, 3], ['一个音叉 10 s 振动 2560 次', 2560, 10], ['一座桥被风吹动，10 s 振动 40 次', 40, 10], ['一个探头 0.5 s 振动 20000 次', 20000, .5], ['一片簧片 4 s 振动 1000 次', 1000, 4], ['一头大象发出的声音 5 s 振动 70 次', 70, 5]], ([w, n, t]) => { const f = n / t, k = f < 20 ? 1 : f > 20000 ? 2 : 0; return { story: `${w}。它的频率是多少？在人耳通常能听到的范围里吗？`, fields: [{ label: '频率', v: f, unit: 'Hz', traps: [[R(t / n, 6), '除反了。频率是每秒振动的次数。'], [n, `这是 ${t} s 的总次数，要算每秒几次。`]] }, { label: '和人耳的范围比', opts: ['在范围内', '太低，是次声波', '太高，是超声波'], ans: k, w: { 0: '和 20 Hz、20000 Hz 比一比，在范围里面吗？', 1: '次声波低于 20 Hz，它低于 20 吗？', 2: '超声波高于 20000 Hz，它高于 20000 吗？' } }],
+  steps: [{ say: '频率就是每 1 s 振动的次数。', show: `用 ${n} 次除以 ${t} s。` }, { say: '人耳的范围是 20 Hz 到 20000 Hz。', show: '低于 20 Hz 是次声波，高于 20000 Hz 是超声波。' }], work: [`f = ${n} ÷ ${t} = <b>${f} Hz</b>`, `${f < 20 ? `${f} Hz < 20 Hz` : f > 20000 ? `${f} Hz > 20000 Hz` : `20 Hz < ${f} Hz < 20000 Hz`}，<b>${['在范围内', '是次声波，听不到', '是超声波，听不到'][k]}</b>`] }; }, ([, n, t]) => [n * (1 / t), n < 20 * t ? 1 : n > 20000 * t ? 2 : 0]);
+
+G('wavecmp', '看波形比声音', [[3, 34, 6, 18], [7, 34, 4, 18], [5, 36, 5, 16], [4, 16, 8, 34], [3, 28, 7, 28], [6, 14, 3, 36], [8, 20, 4, 36], [4, 14, 4, 34]], ([n1, a1, n2, a2]) => { const op = ['甲', '乙', '一样'], c = (x, y) => x === y ? 2 : x > y ? 0 : 1; return { story: '如图是同一台示波器上甲、乙两个声音的波形，横轴、纵轴的刻度都相同。', fig: two(wave(22, 74, 396, a1, n1, 'l1'), wave(22, 198, 396, a2, n2, 'l2'), '甲', '乙', `甲有 ${n1} 个波，乙有 ${n2} 个波`), fields: [{ label: '音调高的是', opts: op, ans: c(n1, n2), w: { 0: '音调看疏密。同样的宽度里，数一数各有几个完整的波。', 1: '音调看疏密。同样的宽度里，数一数各有几个完整的波。', 2: '数一数完整的波，个数一样吗？' } }, { label: '响度大的是', opts: op, ans: c(a1, a2), w: { 0: '响度看高矮。波峰离中间那条线有多远？', 1: '响度看高矮。波峰离中间那条线有多远？', 2: '波峰离中间的线一样远吗？' } }],
+  steps: [{ say: '疏密看音调，高矮看响度，两件事分开看。', show: '先数同样宽度里完整的波有几个，越多，频率越高。' }, { say: '再看波峰离中线的距离。', show: '距离越大，振幅越大，响度越大。' }], work: [`甲 ${n1} 个波，乙 ${n2} 个波，音调高的：<b>${op[c(n1, n2)]}</b>`, `比振幅，响度大的：<b>${op[c(a1, a2)]}</b>`] }; }, ([n1, a1, n2, a2]) => { const s = (x, y) => [1, 2, 0][Math.sign(x - y) + 1]; return [s(n1, n2), s(a1, a2)]; });
+
+const bottles = lv => sv(440, 210, rc(0, 184, 440, 26, 'desk') + lv.map((h, i) => { const x = 74 + i * 116; return `<path d="M${x} 36h40v34q20 8 20 26v80q0 8-8 8H${x - 12}q-8 0-8-8V96q0-18 20-26z" fill="#fff" fill-opacity=".75" stroke="#5b86ad" stroke-width="3"/><path d="M${x - 18} ${182 - h}h76v${h - 6}q0 6-6 6h-64q-6 0-6-6z" fill="#5fb8ea"/>` + tx(x + 20, 206, '甲乙丙'[i], 'b'); }).join(''), `三个相同的瓶子，水位高低不同`);
+G('bottle', '装水的瓶子', each([[[24, 50, 78], [78, 24, 50], [50, 78, 24], [78, 50, 24]], [0, 1]]), ([lv, k]) => { const op = ['瓶子和水', '瓶内的空气柱'], names = ['甲', '乙', '丙'], top = lv.indexOf(k ? Math.max(...lv) : Math.min(...lv)); return { story: `三个相同的瓶子装了不同高度的水。${k ? '用嘴贴着瓶口吹气' : '用小棒轻轻敲击瓶身'}，瓶子发出高低不同的声音。`, fig: bottles(lv), fields: [{ label: '主要振动的是', opts: op, ans: k, w: { [1 - k]: k ? '你吹的是空气，瓶身没有被碰到。' : '小棒碰到的是瓶身，不是里面的空气。' } }, { label: '音调最高的是', opts: names, ans: top, w: Object.fromEntries([0, 1, 2].map(i => [i, k ? '吹的时候看空气柱：越短，振动越快。' : '敲的时候看水：水越多，瓶子越难振动，振动越慢。'])) }],
+  steps: [{ say: '先弄清是谁在振动。', show: k ? '吹气，振动的是水面上方的那段空气。' : '敲击，振动的是瓶子和里面的水。' }, { say: '再想谁振动得最快。', show: k ? '空气柱越短，振动越快，音调越高。' : '水越少，振动越快，音调越高。' }], work: [`${k ? '吹气' : '敲击'}时主要是<b>${op[k]}</b>振动`, k ? `${names[top]}瓶水最多，空气柱最短，振动最快，音调最高：<b>${names[top]}</b>` : `${names[top]}瓶水最少，振动最快，音调最高：<b>${names[top]}</b>`], warn: '同一组瓶子，敲和吹的结果正好相反。先看清是敲还是吹。' }; }, ([lv, k]) => { const f = lv.map(h => k ? 1 / (150 - h) : 1 / (40 + h)); return [k, f.indexOf(Math.max(...f))]; });
+
+pickOne('src', '谁在振动', ['固体', '液体', '气体'], [['拨动吉他的弦，吉他响了。主要是哪一种物质在振动？', 0, '琴弦在振动，琴弦是固体'], ['吹笛子，笛子响了。主要是哪一种物质在振动？', 2, '笛子里的空气柱在振动，是气体'], ['对着空瓶的瓶口吹气，发出呜呜声。主要是哪一种物质在振动？', 2, '瓶里的空气柱在振动，是气体'], ['用力敲鼓，鼓声咚咚。主要是哪一种物质在振动？', 0, '鼓面在振动，鼓面是固体'], ['撅起嘴吹口哨，声音很清脆。主要是哪一种物质在振动？', 2, '嘴里的空气在振动，是气体'], ['蟋蟀摩擦翅膀，发出鸣叫。主要是哪一种物质在振动？', 0, '翅膀在振动，翅膀是固体']], '振动的是', { 0: '它是固体吗？想想你碰到、吹到或者看到动起来的是什么。', 1: '这里主要振动的是水吗？', 2: '气体在瓶子或管子里振动才会这样响。这里是吗？', ask: '先找出被敲、被拨、被吹动的是什么。', how: '再想：它是固体、液体，还是气体？' });
+
+pickOne('trait', '说的是哪个特性', ['音调', '响度', '音色'], [['歌唱家里有“女高音”和“男低音”，这里的“高”“低”指', 0, '振动快慢不同，指音调'], ['“请不要高声喧哗”，这里的“高”指', 1, '说的是声音大，指响度'], ['隔着门，一听就知道是奶奶在说话，靠的是', 2, '每个人声带的结构不同，靠音色分辨'], ['把收音机的音量旋钮调大，改变的是', 1, '振幅变大，改变响度'], ['给二胡调弦，把弦拧紧一些，改变的是', 0, '弦越紧，振动越快，改变音调'], ['听合奏时，能分清哪是笛子、哪是古筝，靠的是', 2, '材料和结构不同，靠音色分辨'], ['往热水瓶里灌水，听声音就知道快满了，靠的是', 0, '空气柱越来越短，振动越来越快，靠音调判断'], ['离火车越近，汽笛声听起来越大，变化的是', 1, '离声源越近，响度越大']], '它是', { 0: '音调说的是尖细还是低沉。这里比的是这个吗？', 1: '响度说的是大声还是小声。这里比的是这个吗？', 2: '音色用来分辨是谁、是什么东西在响。这里是在分辨吗？', ask: '先换个说法：是尖和沉，是大和小，还是谁发出来的？', how: '尖和沉是音调，大和小是响度，分得清是谁靠音色。' });
+
+pickOne('infoen', '传递信息还是能量', ['信息', '能量'], [['医生用超声波击碎病人体内的结石', 1, '结石被击碎，发生了改变，是能量'], ['医生用听诊器听心跳', 0, '知道了心跳的情况，是信息'], ['用超声波清洗精密零件', 1, '污垢被震下来，发生了改变，是能量'], ['渔船用声呐探测鱼群', 0, '知道了鱼群的位置，是信息'], ['挑西瓜时拍一拍，听声音', 0, '知道了熟没熟，是信息'], ['喇叭正前方的烛焰随音乐晃动', 1, '火苗被推动，是能量'], ['倒车雷达嘀嘀地提醒司机', 0, '知道了和障碍物的距离，是信息'], ['巨大的爆炸声震碎了玻璃', 1, '玻璃碎了，发生了改变，是能量']].map(([s, a, w]) => [`${s}。这里利用或表现了声能传递什么？`, a, w]), '声传递的是', { 0: '人从中知道了什么吗？还是有东西被改变了？', 1: '有东西被推动、被震碎吗？还是人知道了什么？', ask: '问自己：是知道了什么，还是改变了什么？', how: '知道了什么，是信息；改变了什么，是能量。' });
+
+pickOne('ctrl', '在哪里控制噪声', ['声源处', '传播过程中', '人耳处'], [['给摩托车的排气管装上消声器', 0, '噪声刚要产生就被减弱，在声源处'], ['高架路两侧装上透明的隔音板', 1, '噪声在半路上被挡住，在传播过程中'], ['机场的地勤人员戴着耳罩', 2, '不让噪声进入耳朵，在人耳处'], ['学校门口立着“禁止鸣笛”的牌子', 0, '不让喇叭响，在声源处'], ['晚上关上双层玻璃窗再写作业', 1, '噪声被窗户挡住，在传播过程中'], ['马路边种上几排茂密的树', 1, '噪声经过树木时减弱，在传播过程中'], ['工人操作电锯时塞上耳塞', 2, '不让噪声进入耳朵，在人耳处'], ['在图书馆把手机调成静音', 0, '手机不再发声，在声源处']].map(([s, a, w]) => [`${s}。这是在哪里控制噪声？`, a, w]), '控制的地方是', { 0: '它让声源不响或变轻了吗？', 1: '它挡在声源和人之间吗？', 2: '它是戴在、塞在耳朵上的吗？', ask: '先找到这个办法用在什么东西上。', how: '用在发声的东西上是声源处，挡在半路是传播过程中，用在耳朵上是人耳处。' });
+
+G('db', '看分贝，想影响', [[45, '夜里的卧室'], [58, '傍晚的客厅'], [66, '临街的教室'], [78, '课间的走廊'], [85, '车流不断的路口'], [96, '电锯旁边'], [102, '迪斯科舞厅']], ([d, w]) => { const op = ['符合', '超过了']; return { story: `用声级计在${w}测得 ${d} dB。和三个界限比一比。`, fields: [['保证休息睡眠的要求', 50], ['保证工作学习的要求', 70], ['保护听力的要求', 90]].map(([label, m]) => ({ label, opts: op, ans: d > m ? 1 : 0, w: { 0: '再和这一条的界限比大小。三个界限是 50、70、90 dB。', 1: '再和这一条的界限比大小。三个界限是 50、70、90 dB。' } })), steps: [{ say: '先记起三个界限：睡眠、学习、听力。', show: '依次不超过 50 dB、70 dB、90 dB。' }, { say: `拿 ${d} 和它们一个个比。`, show: '比界限大，就是超过了。' }], work: [[50, '休息睡眠'], [70, '工作学习'], [90, '保护听力']].map(([m, n]) => `${n}：${d} ${d > m ? '>' : '<'} ${m}，<b>${op[d > m ? 1 : 0]}</b>`) }; }, ([d]) => [50, 70, 90].map(m => Math.max(d, m) === m ? 0 : 1));
+
+G('sonar', '用声呐测海深', [[2], [3], [4], [1.2], [5], [0.6], [6]], ([t]) => ({ story: `科考船向海底垂直发射超声波，${t} s 后收到回声。海水中的声速取 1500 m/s，这里的海有多深？`, fields: [{ label: '海深', v: R(750 * t), unit: 'm', traps: [[R(1500 * t), '这是超声波一来一回的路程，海深只有一半。'], [R(170 * t), '超声波在海水里传播，速度要用 1500 m/s。']] }], steps: [{ say: '超声波从船到海底，再回到船，走了两趟。', show: `到海底只用 ${t} s 的一半。` }, { say: '用海水中的声速来算。', show: `列式：1500 m/s × ${t} s ÷ 2。` }], work: [`解：s<sub>总</sub> = vt = 1500 m/s × ${t} s = ${N(1500 * t)} m`, `海深 h = ${fr('s<sub>总</sub>', 2)} = <b>${N(750 * t)} m</b>`, `答：这里的海深 ${N(750 * t)} m。`] }), ([t]) => [1500 * (t / 2)]);
+
+G('carecho', '边开车边听回声', [[20, 2], [20, 4], [10, 4], [15, 4], [30, 2], [10, 2]], ([v, t]) => { const S = 340 * t, c = v * t, now = (S - c) / 2; return { story: `汽车以 ${v} m/s 的速度正对着山崖匀速开去，司机按了一声喇叭，${t} s 后听到回声。声速取 340 m/s。听到回声时，汽车离山崖多远？`, fields: [{ label: '声音一共走了', v: S, unit: 'm' }, { label: '汽车开了', v: c, unit: 'm' }, { label: '此时离山崖', v: now, unit: 'm', traps: [[(S + c) / 2, '这是按喇叭时的距离。题目问的是听到回声时，车已经往前开了一段。'], [S / 2, '车在动，按喇叭和听到回声不在同一个地方。先画图，再列式。']] }], fig: sv(440, 170, '<rect width="440" height="170" rx="12" fill="#e3f4ff"/><path d="M0 118h440v52H0z" fill="#dfe5ee"/><path d="M382 118V20q18-12 30 0t28 2v96z" fill="#8d7a68"/>' + `<g opacity=".45">${gr(50, 110, carSVG())}</g>` + gr(160, 110, carSVG()) + arr(60, 40, 376, 40, 'l2') + arr(376, 66, 168, 66, 'l1') + tx(218, 30, '声音过去', 's') + tx(272, 88, '声音回来', 's') + arr(50, 134, 158, 134) + tx(104, 156, '车开的路', 's') + ln(160, 134, 382, 134, 'dsh') + tx(271, 156, '求这一段', 'b ch'), '声音到山崖再回到前进后的汽车'),
+  steps: [{ say: '先算声音和汽车各走了多远。', show: `都用 ${t} s 这段时间，路程等于速度乘时间。` }, { say: '看图：声音走的路，加上车还没走到的，怎样拼？', show: '声音的路程 = 车开的路 + 2 段“此时离山崖”。所以先减去车开的路，再除以 2。' }], work: [`s<sub>声</sub> = 340 m/s × ${t} s = <b>${S} m</b>`, `s<sub>车</sub> = ${v} m/s × ${t} s = <b>${c} m</b>`, `此时离山崖 s = ${fr(`${S} m − ${c} m`, 2)} = <b>${now} m</b>`], warn: '如果问按喇叭时离山崖多远，就要用加法：两段路加起来，再除以 2。' }; }, ([v, t]) => { const D = (340 + v) * t / 2, t1 = D / 340; return [D + 340 * (t - t1), v * t, D - v * t]; });
+
+G('box', '哪种材料隔音好', [['海绵', [3.4, 3.6, 3.5], '泡沫板', [5.0, 5.2, 5.1]], ['报纸', [6.2, 6.0, 6.1], '棉花', [3.9, 4.1, 4.0]], ['旧毛衣', [4.4, 4.2, 4.3], '纸板', [7.0, 7.2, 7.1]], ['塑料袋', [8.1, 7.9, 8.0], '羽绒服', [2.4, 2.2, 2.3]], ['木屑', [5.6, 5.8, 5.7], '海绵', [3.2, 3.4, 3.3]]], ([a, x, c, y]) => { const m = l => R(l.reduce((p, q) => p + q) / 3), A = m(x), B = m(y), T = (n, l) => `<tr><th>${n}</th>${l.map(v => `<td>${v.toFixed(1)}</td>`).join('')}</tr>`; return { story: `把同一个闹钟放进盒子，盒壁分别塞上同样厚的两种材料，记下刚好听不见时人到盒子的距离，数据在表里。`, fig: `<div class="scroll" style="margin:0"><table><tbody><tr><th>距离 / m</th><td>第 1 次</td><td>第 2 次</td><td>第 3 次</td></tr>${T(a, x)}${T(c, y)}</tbody></table></div>`, fields: [{ label: `${a}的平均距离`, v: A, unit: 'm' }, { label: `${c}的平均距离`, v: B, unit: 'm' }, { label: '隔音更好的是', opts: [a, c], ans: A < B ? 0 : 1, w: { 0: '距离长，说明走很远还听得见，漏出来的声音多。', 1: '距离长，说明走很远还听得见，漏出来的声音多。' } }],
+  steps: [{ say: '每种材料测了 3 次，先求平均值。', show: '三个数加起来，除以 3。' }, { say: '走得越远才听不见，隔音是好还是不好？', show: '距离越短，漏出来的声音越小，隔音越好。' }], work: [`${a}：(${x.map(v => v.toFixed(1)).join(' + ')}) m ÷ 3 = <b>${A.toFixed(1)} m</b>`, `${c}：(${y.map(v => v.toFixed(1)).join(' + ')}) m ÷ 3 = <b>${B.toFixed(1)} m</b>`, `距离越短，隔音越好，选<b>${A < B ? a : c}</b>`] }; }, ([, x, , y]) => { const s = l => l.reduce((p, q) => p + Math.round(q * 10), 0) / 30; return [s(x), s(y), s(x) < s(y) ? 0 : 1]; });
+
+const GUIDES = { s1: [['src', 'med'], ['thunder', 'echo'], ['pipe']], s2: [['trait'], ['freq', 'wavecmp'], ['bottle']], s3: [['infoen'], ['sonar'], ['carecho']], s4: [['ctrl'], ['db'], ['box']] };
+
+/* 闯关题。正确答案永远写第一个，页面自动打乱 */
+QZ.s1 = [
+  Q(1, '下列现象中，能说明“声音是由振动产生的”的是（　）', ['敲响的音叉把吊着的乒乓球弹开', '雷雨天先看到闪电，后听到雷声', '对着山谷喊，能听到回声', '隔着墙能听到隔壁的说话声'], ['这说明光比声音跑得快。', '这说明声音会反射。', '这说明固体能传声。'], ['哪一个让你看到了“发声的东西在动”？'], '小球被弹开，说明正在发声的音叉在振动。'),
+  Q(1, '在月球表面，两名宇航员面对面也要用无线电交谈，原因是（　）', ['月球表面几乎是真空，不能传声', '月球上温度太低，声音被冻住了', '宇航员的声带不能振动', '月球上声音传得太慢'], ['温度会影响声速，但声音不会被冻住。', '他们在头盔里说话，声带照样振动。', '不是慢，而是传不过去。缺了什么？'], ['声音传播需要什么？月球表面有没有？'], '声音传播需要介质，月球表面几乎没有空气，声音传不过去。无线电波可以在真空中传播。'),
+  Q(2, '把响着的铃放进玻璃罩，逐渐抽出罩内的空气，听到的铃声越来越小。下列说法正确的是（　）', ['由这个现象可以推理出，真空不能传声', '铃声变小，是因为铃振动得越来越弱', '空气抽得越多，声音传播得越快', '这个实验直接测出了真空中的声速'], ['铃一直在同样地响，变的是周围的空气。', '变的是声音的大小，实验里没有测快慢。', '罩内不可能抽成绝对的真空，也没有测速度。'], ['铃没有变，变的是罩内的什么？', '继续抽下去，如果一点空气都没有，会怎样？'], '空气越少，铃声越小。在此基础上推理：没有空气就听不到声音，真空不能传声。'),
+  Q(2, '关于声速，下列说法正确的是（　）', ['声速和介质的种类、温度有关', '声音越响，传播得越快', '声音在真空中传播得最快', '声音在空气中比在钢铁中传播得快'], ['大喊和小声说话，同学是不是同时听到的？', '真空里没有介质，声音传得过去吗？', '340 m/s 和 5200 m/s，哪个大？'], ['想想声速表：表里按什么排的？标题里还写了温度。'], '声速由介质的种类和温度决定，和响度、音调无关。一般固体中最快，气体中最慢。'),
+  Q(2, '运动会百米赛跑，计时员在终点，应该看到什么时按下停表？（　）', ['看到发令枪冒烟时', '听到发令枪响时', '看到运动员起跑以后一会儿', '听到同学加油时'], ['枪声从起点传到终点，要用将近 0.3 s，会怎样？', '起跑以后再按，时间就少记了。', '加油声和起跑没有关系。'], ['100 m 的距离，声音要走 100 ÷ 340 秒，光几乎不用时间。'], '光传播极快，看到冒烟就按，几乎没有误差。听到枪声再按，会少记约 0.29 s。'),
+  Q(3, '小雨站在两面高墙之间，离近的一面 170 m，离远的一面 340 m。声速取 340 m/s，她拍一下手，听到前两次回声的时间间隔是（　）', ['1 s', '0.5 s', '2 s', '3 s'], ['回声要走一来一回，两段路都要乘 2。', '这是远墙回声用的时间，还要减去近墙的。', '这是两次时间加起来，问的是间隔。'], ['分别算两面墙的回声各用多久。', '近墙来回 340 m，远墙来回 680 m。'], '近墙：340 m ÷ 340 m/s = 1 s。远墙：680 m ÷ 340 m/s = 2 s。间隔 2 s − 1 s = 1 s。', () => sv(440, 170, '<rect width="440" height="170" rx="12" fill="#e3f4ff"/><path d="M0 136h440v34H0z" fill="#6fce8f"/>' + rc(14, 20, 22, 116, 'fwood') + rc(404, 20, 22, 116, 'fwood') + gr(159, 86, '<path d="M-14 50V24c0-9 6-12 14-12s14 3 14 12v26z" fill="#ffc93c"/><circle cy="-3" r="13" fill="#f6cfa8"/><path d="M-14 12C-18-10-10-20 0-20s18 10 14 32c-5-4-2-14-5-18-5-2-13-2-18 0-3 4 0 14-5 18z" fill="#4a2e22"/>') + arr(140, 58, 40, 58) + arr(178, 58, 400, 58) + tx(90, 46, '170 m', 'b') + tx(289, 46, '340 m', 'b'), '人在两面墙之间，左边 170 米，右边 340 米'))];
+QZ.s2 = [
+  Q(1, '“女高音”歌唱家和“男低音”歌唱家，这里的“高”和“低”指的是（　）', ['音调', '响度', '音色', '振幅'], ['低音也可以唱得很响。', '音色用来分辨是谁在唱。', '振幅决定的是响不响。'], ['换个说法：是尖细和低沉，还是大声和小声？'], '女声频率高，声音尖细；男低音频率低，声音低沉。说的是音调。'),
+  Q(1, '在公共场所要“轻声”说话，这是要求减小声音的（　）', ['响度', '音调', '音色', '频率'], ['轻声不是要求把声音压得低沉。', '轻声说话，别人还是听得出是你。', '频率决定音调，不决定大小。'], ['轻和响，说的是声音的强弱。'], '轻声说话，声带的振幅小，响度小。'),
+  Q(2, '如图是两个声音在同一示波器上的波形，下列说法正确的是（　）', ['甲、乙的响度相同，乙的音调高', '甲、乙的音调相同，乙的响度大', '甲、乙的响度相同，甲的音调高', '甲、乙的音调相同，甲的响度大'], ['数一数，两个波形里完整的波一样多吗？', '波越密，频率是越高还是越低？', '两个波的高矮一样，响度怎样？'], ['先比高矮，再数疏密。'], '波峰一样高，振幅相同，响度相同。同样的时间里乙的波更多，频率高，音调高。', () => two(wave(22, 74, 396, 30, 4, 'l1'), wave(22, 198, 396, 30, 8, 'l2'), '甲', '乙', '甲 4 个波，乙 8 个波，高矮相同')),
+  Q(2, '把钢尺按在桌边，伸出的长度不变，先轻拨，再用力拨。两次声音不同的是（　）', ['响度', '音调', '音色', '传播的速度'], ['长度没变，每秒振动的次数变了吗？', '还是那把尺子，材料和结构没有变。', '都在同样的空气里传播。'], ['力气变了，尺子摆动的什么变了？'], '用力拨，振幅变大，响度变大。伸出的长度不变，频率不变，音调不变。'),
+  Q(2, '关于超声波和次声波，下列说法正确的是（　）', ['次声波的频率低于 20 Hz，人耳听不到', '超声波能在真空中传播', '超声波的响度一定很大', '人耳能听到所有动物发出的声音'], ['超声波也是声音，传播同样需要介质。', '超声的“超”说的是频率，不是响度。', '蝙蝠发出超声波，你听到过吗？'], ['先想人耳能听到的范围：20 Hz 到 20000 Hz。'], '低于 20 Hz 是次声波，高于 20000 Hz 是超声波，人耳都听不到。'),
+  Q(3, '往暖水瓶里灌开水，听声音就能判断水快满了。这是因为水越多（　）', ['瓶内空气柱越短，音调越高', '瓶内空气柱越短，音调越低', '瓶内空气柱越长，响度越大', '水的振动越慢，音色越好'], ['空气柱短了，振动是更快还是更慢？', '水面升高，上面的空气是变长还是变短？', '主要发声的是瓶里的空气，不是水。'], ['灌水时，水面上方的空气柱在振动发声。', '像吹短笛和长笛，哪个声音更尖？'], '水越多，水面上方的空气柱越短，振动越快，频率越高，音调越高，声音越来越尖。')];
+QZ.s3 = [
+  Q(1, '下列事例中，利用声传递能量的是（　）', ['用超声波清洗眼镜', '用 B 超检查身体', '用声呐探测海深', '听雷声判断要下雨'], ['检查是为了知道身体的情况。', '探测是为了知道海有多深。', '判断天气，是知道了消息。'], ['哪一个让东西发生了改变？'], '超声波使液体剧烈振动，把污垢震下来，传递的是能量。其余三个都是得到信息。'),
+  Q(1, '蝙蝠在夜里飞行不会撞墙，靠的是（　）', ['发出超声波，并接收反射回来的声波', '眼睛在黑暗中看得特别清楚', '发出次声波吓走障碍物', '用翅膀感觉前方的温度'], ['在全黑的山洞里，它照样飞得很好。', '墙吓不走。它用的也不是次声波。', '墙的温度和周围差不多，感觉不出来。'], ['科学家蒙住它的耳朵，它就撞墙了。'], '蝙蝠发出超声波，由回声的方向和时间确定目标的位置，这叫回声定位。'),
+  Q(2, '下列关于声的利用，说法正确的是（　）', ['声能传递信息，也能传递能量', '声只能传递信息', '医院里用的超声波都是传递信息的', '次声波没有任何用处'], ['大喇叭前的火苗为什么会晃？', '碎结石用的也是超声波，它在做什么？', '监测次声波可以知道哪里发生了地震、火山喷发。'], ['给“只能”“都是”“没有任何”各找一个反例。'], 'B 超得到信息，碎石传递能量。监测次声波可以预报、了解一些自然灾害。'),
+  Q(2, '科考船垂直向下发射超声波，6 s 后收到回声，海水中声速 1500 m/s，海深是（　）', ['4500 m', '9000 m', '250 m', '18000 m'], ['这是超声波来回一共走的路程。', '除反了。路程是速度乘时间。', '时间应该除以 2，不是乘 2。'], ['6 s 是下去和上来两趟的时间。'], '1500 m/s × 6 s ÷ 2 = 4500 m。'),
+  Q(2, '倒车雷达能提醒司机离障碍物有多近，它利用了（　）', ['超声波的反射', '次声波的反射', '发动机的振动声', '障碍物自己发出的声音'], ['次声波很难集中朝一个方向发出去，不适合做这件事。', '它自己有探头，不靠发动机。', '一堵墙会自己发声吗？'], ['它发出一种人听不到的声波，再等它回来。'], '倒车雷达的探头发出超声波，遇到障碍物反射回来，由时间算出距离。'),
+  Q(3, '超声波测速仪正对着驶来的汽车，先后两次发出超声波，第一次 0.4 s 后收到回波，第二次 0.3 s 后收到。声速取 340 m/s，两次遇到汽车时，汽车前进了（　）', ['17 m', '34 m', '68 m', '51 m'], ['0.1 s 是来回的时间差，还要除以 2。', '先算每次汽车离仪器多远，再相减。', '第二次汽车离仪器 51 m，这不是前进的路程。'], ['第一次遇到汽车时，声音走了 0.2 s。', '分别算出两次的距离，再相减。'], '第一次：340 × 0.4 ÷ 2 = 68 m。第二次：340 × 0.3 ÷ 2 = 51 m。汽车前进 68 m − 51 m = 17 m。', () => sv(440, 170, '<rect width="440" height="170" rx="12" fill="#e3f4ff"/><path d="M0 112h440v58H0z" fill="#dfe5ee"/>' + rc(20, 66, 26, 46, 'f4', 4) + ci(46, 80, 8, 'f2') + gr(400, 104, `<g transform="scale(-1 1)">${carSVG()}</g>`) + `<g opacity=".5">${gr(290, 104, `<g transform="scale(-1 1)">${carSVG()}</g>`)}</g>` + arr(62, 40, 362, 40, 'l1') + tx(210, 30, '第一次', 'b cm') + arr(62, 70, 250, 70, 'l2') + tx(150, 62, '第二次', 'b ch') + tx(33, 134, '测速仪', 's') + arr(366, 138, 256, 138) + tx(311, 160, '前进了多少？', 's'), '测速仪两次测到汽车的位置'))];
+QZ.s4 = [
+  Q(1, '从环境保护的角度看，下列声音属于噪声的是（　）', ['广场舞的音乐声很大，吵得晚自习没法上', '音乐会上的钢琴演奏', '课堂上老师讲课的声音', '清晨公园里的鸟鸣'], ['来听音乐会的人，正想听它。', '上课时，这正是你要听的声音。', '它没有妨碍谁。'], ['谁正在做事，却被这个声音打扰了？'], '晚自习时，音乐妨碍了学习，不管它好不好听，都是噪声。'),
+  Q(1, '为了保证工作和学习，环境声音不能超过（　）', ['70 dB', '50 dB', '90 dB', '0 dB'], ['这是保证休息和睡眠的界限。', '这是保护听力的界限。', '0 dB 是刚能听到的最微弱的声音，做不到，也没必要。'], ['三个界限从小到大：睡眠、学习、听力。'], '睡眠 50 dB，工作学习 70 dB，保护听力 90 dB。'),
+  Q(2, '下列措施中，在传播过程中控制噪声的是（　）', ['在高速公路旁安装隔音板', '给汽车排气管装消声器', '机场工作人员戴耳罩', '在考场附近禁止鸣笛'], ['消声器装在发声的地方。', '耳罩戴在耳朵上。', '喇叭不响，噪声就没产生。'], ['哪一个挡在声源和人之间？'], '隔音板立在路和住户之间，噪声在半路上被挡住。'),
+  Q(2, '在城市道路边竖起的“噪声监测仪”，显示 65.0。下列说法正确的是（　）', ['显示的是噪声的强弱，单位是 dB', '显示的是噪声的频率，单位是 Hz', '它能减弱附近的噪声', '这个数说明会损伤听力'], ['它测的是强弱，不是每秒振动几次。', '它只会测，不会降低噪声。', '为了保护听力，要求不超过 90 dB。65 超过了吗？'], ['温度计能不能让天气变凉？监测仪也一样。'], '监测仪测的是声音强弱的等级，单位是分贝，它本身不能减弱噪声。'),
+  Q(2, '关于噪声，下列说法正确的是（　）', ['优美的音乐在某些情况下也会成为噪声', '只有机器发出的声音才是噪声', '噪声都很响，小声的一定不是噪声', '0 dB 的地方一点声音也没有'], ['大声外放的手机，算不算？', '半夜滴答滴答的水声，会不会让人睡不着？', '0 dB 是人刚刚能听到的声音，不是没有。'], ['判断时看有没有妨碍到人。'], '只要妨碍了人们休息、学习、工作，不管是什么声音、响不响，都是噪声。'),
+  Q(3, '比较几种材料的隔音性能，把响着的闹钟分别裹上不同材料，测量刚好听不见时人到闹钟的距离。下列做法不正确的是（　）', ['每换一种材料，就把闹钟的音量调大一些', '各种材料的厚度保持相同', '每次都由同一个人来听', '每种材料多测几次，求平均值'], ['厚度不同，就分不清是材料还是厚度的影响，所以要相同。', '人的听力不同，换人会影响结果，所以要同一个人。', '多次测量能减小误差，这是对的。'], ['题目要找的是“不正确”的做法。', '想比较材料，别的条件能不能变？'], '要用控制变量法：只改变材料，闹钟的响度、材料的厚度、听的人都要相同。')];
+
+/* 章末考试的选择题和组卷。题目和闯关不重复 */
+const EA = [
+  E('下列各种声音，由气体振动产生的是（　）', ['吹响笛子', '敲响大钟', '拨动琴弦', '敲击鼓面'], ['钟是固体。', '琴弦是固体。', '鼓面是固体。'], '想想被吹、被敲、被拨的是什么。', '吹笛子时，管内的空气柱振动发声。'),
+  E('用手按住正在发声的锣面，锣声很快停了，这是因为（　）', ['锣面停止了振动', '手把声音吸收了', '锣面的温度变低了', '声音传不到空气中了'], ['手停住的是锣面的什么？', '按一下，温度几乎没变。', '空气还在，变的是锣面。'], '发声靠的是什么？', '发声的物体都在振动，按住后振动停止，发声也停止。'),
+  E('下列关于声音传播的说法，正确的是（　）', ['声音在 15 ℃ 空气中的速度是 340 m/s', '声音在真空中也能传播', '声音在水中不能传播', '声音的传播速度和温度无关'], ['罩子里抽气后，铃声怎样变？', '岸上的脚步声能吓跑鱼。', '说声速时总要标明温度，为什么？'], '回想声速表的数据和标题。', '声速和介质种类、温度有关，15 ℃ 的空气中是 340 m/s。'),
+  E('弹吉他时，用手指按住琴弦的不同位置，是为了改变声音的（　）', ['音调', '响度', '音色', '传播速度'], ['改变响度要用不同的力去拨。', '还是同一把吉他，音色没变。', '都在同样的空气里传播。'], '按住以后，振动部分的长短变了。', '振动的弦长改变，频率改变，音调改变。'),
+  E('如图是甲、乙两个声音在同一示波器上的波形，正确的是（　）', ['甲、乙音调相同，甲的响度大', '甲、乙音调相同，乙的响度大', '甲、乙响度相同，甲的音调高', '甲、乙响度相同，乙的音调高'], ['波峰离中线越远，振幅越大。', '两个波的高矮一样吗？', '数一数，两个波形里的波一样多。'], '疏密看音调，高矮看响度。', '两个波形疏密相同，音调相同；甲的振幅大，响度大。', () => two(wave(22, 74, 396, 40, 5, 'l1'), wave(22, 198, 396, 18, 5, 'l2'), '甲', '乙', '甲乙各 5 个波，甲更高')),
+  E('地震前后会产生次声波，人却听不到，原因是（　）', ['它的频率低于 20 Hz', '它的响度太小', '它的传播速度太慢', '它不能在空气中传播'], ['次声波可以很强，人还是听不到。', '在同样的空气里，它和其他声音一样快。', '次声波能在空气中传得很远。'], '人耳能听到的范围是多少？', '人耳听到的范围是 20 Hz 到 20000 Hz，次声波低于 20 Hz。'),
+  E('下列事例中，利用声传递信息的是（　）', ['医生用听诊器给病人检查', '用超声波清洗钟表', '用超声波击碎结石', '用超声波在玻璃上雕刻'], ['污垢被震下来，发生了改变。', '结石碎了，发生了改变。', '玻璃被刻出花纹，发生了改变。'], '哪一个是为了“知道”什么？', '听诊器让医生知道心肺的情况，传递的是信息。'),
+  E('声音在空气中传播的过程中，离声源越远，听起来越小。变小的是（　）', ['响度', '音调', '音色', '声速'], ['远处传来的歌，还是那个调。', '远处的人喊你，你还认得出是谁。', '在同样的空气中，声速不变。'], '听起来“小”，说的是强弱。', '传得越远，声音越分散，响度越小，音调和音色不变。'),
+  E('下列措施中，属于在声源处控制噪声的是（　）', ['把音箱的音量调小', '关上门窗', '在道路旁种树', '戴上防噪声耳塞'], ['门窗挡在半路上。', '树木让噪声在半路上减弱。', '耳塞在人耳处起作用。'], '哪个办法用在发声的东西上？', '音箱是声源，调小音量，在声源处减弱噪声。'),
+  E('甲同学把耳朵贴在长铁轨的一端，乙同学在另一端敲一下铁轨，甲听到了两次敲击声。先听到的那次是（　）', ['从铁轨传来的', '从空气传来的', '从地面反射来的', '两次同时传来，听错了'], ['空气中 340 m/s，铁中 5200 m/s，哪个快？', '最快到达的是直接传来的声音。', '路程相同，速度不同，不会同时到。'], '比一比声音在铁和空气中的速度。', '声音在铁中比在空气中传得快，所以先听到从铁轨传来的。')];
+const EB = [
+  E('下列实验中，能用来说明“发声体在振动”的是（　）', ['在敲响的鼓面上撒纸屑，纸屑跳动', '把响铃放进玻璃罩，抽气后铃声变小', '敲长铁管的一端，另一端听到两次响声', '对着高墙喊话，听到回声'], ['这个实验研究的是传播需要介质。', '这说明固体比空气传声快。', '这说明声音能反射。'], '哪一个能让人看到振动？', '纸屑跳动，说明发声的鼓面在振动，这是转换法。'),
+  E('下列说法中，说明液体能传声的是（　）', ['花样游泳运动员在水下能听到音乐', '隔着门听到走廊里的脚步声', '宇航员在太空中用无线电通话', '贴着桌面能听到敲桌子的声音'], ['门和空气，都不是液体。', '太空是真空，这说明的是真空不能传声。', '桌子是固体。'], '看声音经过的是什么。', '水下的音乐通过水传到运动员耳中，说明液体能传声。'),
+  E('甲、乙两个音叉，甲每秒振动 256 次，乙每秒振动 512 次。用同样大小的振幅振动时（　）', ['乙的音调高', '甲的音调高', '乙的声音传得快', '甲在空气中传不出去'], ['频率越高，音调越高还是越低？', '都在空气里，速度一样。', '256 Hz 在人耳听觉范围内，也能在空气中传播。'], '每秒振动的次数叫频率，它决定什么？', '乙的频率高，音调高。声速和频率无关。'),
+  E('“闻其声，知其人”，主要是根据声音的（　）', ['音色', '音调', '响度', '频率'], ['两个人可以唱同一个音高。', '大声小声，都还听得出是谁。', '频率决定音调。'], '分辨是谁发出的声音，靠哪个特性？', '每个人声带等器官的结构不同，音色不同。'),
+  E('医生用听诊器给病人检查，听诊器的作用是（　）', ['减少声音的分散，使响度更大', '提高声音的音调', '使心脏跳动得更有力', '改变声音的音色'], ['听诊器让声音少分散，不是为了让声音变尖。', '听诊器只是传声，不影响心跳。', '医生正要听原来的声音，不需要改变音色。'], '声音沿着管子走，和在空气中散开比，有什么不同？', '管子减少了声音的分散，传到耳中的响度更大。'),
+  E('如图，能表示噪声波形的是（　）', ['丁', '甲', '乙', '丙'], ['甲一起一伏很有规律。', '乙的波虽然密，但很有规律。', '丙的形状特别，但一段一段在重复。'], '找出没有规律的那一个。', '噪声是发声体做无规则振动产生的，波形杂乱无章，是丁。', () => sv(440, 250, [['甲', 28, 2, {}], ['乙', 28, 6, {}], ['丙', 32, 2, { parts: TONE.小提琴 }], ['丁', 36, 3, { rough: 1 }]].map(([n, a, c, o], i) => { const x = 14 + (i % 2) * 212, y = 10 + (i >> 1) * 120; return scr(x, y, 200, 106) + wave(x + 6, y + 58, 188, a, c, i % 2 ? 'l2' : 'l1', o) + tx(x + 12, y + 20, n, 'b', 'start'); }).join(''), '四个波形，丁杂乱无规律')),
+  E('下列说法中，正确的是（　）', ['声音在同种均匀的空气中，速度与响度无关', '敲击物体的力越大，音调越高', '声源振动的频率越高，响度越大', '物体只要振动，人耳就一定能听到声音'], ['力越大，振幅越大，改变的是响度。', '频率决定的是音调。', '频率不在范围内，或者没有介质，都听不到。'], '把“频率、音调”“振幅、响度”两两配好。', '声速由介质和温度决定，和响度、音调无关。'),
+  E('用声呐能测出海底的深度，却不能测出地球到月球的距离，因为（　）', ['声音不能在真空中传播', '月球离地球太近', '月球表面不能反射声音', '超声波的速度太快'], ['月球离地球约 38 万千米，一点也不近。', '声音根本到不了月球。', '声速比起光速慢得多。'], '地球和月球之间有什么？', '地球和月球之间基本是真空，声音传不过去。'),
+  E('为了减弱公路噪声对教室的影响，下列做法中不合理的是（　）', ['上课时老师和学生都戴上耳塞', '在公路和教学楼之间种树', '教室安装双层隔音玻璃', '在学校路段禁止鸣笛'], ['树木能在传播过程中减弱噪声。', '双层玻璃能阻断噪声传播。', '不鸣笛能从声源处减少噪声。'], '哪个办法会让课上不下去？', '戴上耳塞，连老师讲课也听不清了，不合理。'),
+  E('把一根装满水的长钢管敲一下，在另一端贴着管子，最多能听到几次敲击声？（　）', ['3 次', '1 次', '2 次', '4 次'], ['声音可以走不止一条路。', '管里有水，管外还有空气。', '数一数介质：一共有几种？'], '声音能经过哪几种物质传过来？', '声音先后经过钢管、水、空气传来，速度不同，管子足够长时能听到 3 次。')];
+const EC = [
+  E('下列有关声现象的说法，正确的是（　）', ['一切正在发声的物体都在振动', '振动停止后，已经传出去的声音也立刻消失', '只有固体振动才能发声', '声音能在真空中传播'], ['钟不敲了，山谷里还有回声。', '笛声是什么在振动？', '罩子抽气后，铃声怎样变？'], '给每个说法找一个反例。', '声音由振动产生。振动停止，发声停止，已传出的声音还会继续传播。'),
+  E('岸边高杆上的喇叭突然响起，水里的鱼受惊游走。只考虑从空中传来的声音，它传到鱼的过程是（　）', ['喇叭 → 空气 → 水 → 鱼', '喇叭 → 水 → 空气 → 鱼', '喇叭 → 真空 → 水 → 鱼', '喇叭 → 空气 → 真空 → 鱼'], ['喇叭在空中，声音先进入周围的什么？', '真空不能传声，空中也不是真空。', '鱼在水里，周围不是真空。'], '喇叭周围是什么？鱼周围是什么？', '声音先在空气中传播，再进入水中，传到鱼。水也能传声。'),
+  E('甲、乙、丙三个音叉的频率分别是 256 Hz、440 Hz、512 Hz，用不同的力敲击，下列说法正确的是（　）', ['丙的音调最高', '丙的响度一定最大', '甲的声音传得最慢', '三个音叉的音调相同'], ['响度看敲得重不重，题目没说。', '在同样的空气里传得一样快。', '频率不同，音调就不同。'], '频率决定音调，不决定响度。', '频率越高，音调越高，丙最高。响度由振幅决定。'),
+  E('二胡和笛子用相同的音调、相同的响度演奏同一个音，听的人仍能分辨出来，是因为它们的（　）', ['音色不同', '音调不同', '响度不同', '声速不同'], ['题目说了音调相同。', '题目说了响度相同。', '都在空气中传播，速度相同。'], '分辨是哪种乐器，靠哪个特性？', '乐器的材料、结构不同，音色不同。'),
+  E('如图，小雨用同样的力拨动伸出桌边长短不同的钢尺。下列说法正确的是（　）', ['甲伸出短，振动快，音调高', '乙伸出长，振动快，音调高', '甲伸出短，振动慢，音调低', '甲、乙的音调一样高'], ['尺子伸得越长，摆得越慢。', '短的那段更“硬”，摆动更快。', '长度不同，振动的快慢就不同。'], '伸得长的摆得慢，还是摆得快？', '伸出越短，振动越快，频率越高，音调越高。', () => sv(440, 210, [['甲', 80, 20], ['乙', 190, 116]].map(([n, w, y]) => rc(40, y + 26, 150, 22, 'desk2', 3) + rc(70, y + 16, 120 + w, 9, 'f4', 2) + tx(24, y + 42, n, 'b') + arr(190, y + 62, 190 + w, y + 62) + tx(190 + w / 2, y + 82, n === '甲' ? '伸出短' : '伸出长', 's')).join(''), '甲尺伸出短，乙尺伸出长')),
+  E('按“传递信息”和“传递能量”来分，下列超声波的应用中，和其他三个不同类的是（　）', ['用超声波清洗首饰', '用超声波测海深', '用超声波检查胎儿发育', '蝙蝠用超声波找昆虫'], ['为了知道深度，是信息。', '为了知道胎儿的情况，是信息。', '为了知道昆虫在哪里，是信息。'], '分一分：信息还是能量？', '清洗利用声传递能量，其他三个都利用声传递信息。'),
+  E('声音从空气传入水中，下列说法正确的是（　）', ['传播速度变大', '传播速度变小', '传播速度不变', '不能传入水中'], ['340 m/s 和 1500 m/s，哪个大？', '介质换了，声速也会变。', '水下也能听到岸上的声音。'], '比较声音在空气和水中的速度。', '声音在空气中约 340 m/s，在水中约 1500 m/s，速度变大。'),
+  E('下列环境中，声音强弱的等级最适合睡觉的是（　）', ['35 dB 的卧室', '60 dB 的客厅', '75 dB 的街道', '95 dB 的车间'], ['60 dB 超过了睡眠的界限。', '75 dB 连学习都受影响。', '95 dB 连保护听力的要求都超过了。'], '保证睡眠，不能超过多少分贝？', '保证休息和睡眠，声音不能超过 50 dB，只有 35 dB 符合。'),
+  E('下列减弱噪声的措施，与“摩托车安装消声器”方法相同的是（　）', ['工厂用噪声小的机器换掉噪声大的机器', '高架桥两侧安装隔音屏', '飞机旁的工作人员戴耳罩', '录音室的墙上贴吸音海绵'], ['隔音屏挡在半路上。', '耳罩戴在耳朵上。', '海绵在传播过程中吸收声音。'], '消声器在哪里起作用？', '消声器和更换机器，都是在声源处减弱噪声。'),
+  E('小雨看到远处的礼花绽开，2 s 后听到爆炸声。声速取 340 m/s，礼花离她约（　）', ['680 m', '340 m', '170 m', '1360 m'], ['这里不是回声，不用除以 2。', '求路程要用速度乘时间。', '声音只走了一趟，不用乘 2。'], '光几乎不用时间，声音走了 2 s，走的是一趟。', '340 m/s × 2 s = 680 m。')];
+CH.exam.sets = [
+  { choice: EA, fill: ['src', 'med', 'infoen', 'ctrl', 'freq'], exp: ['bottle', 'box'], calc: ['echo', 'pipe', 'sonar'] },
+  { choice: EB, fill: ['trait', 'thunder', 'db', 'infoen', 'src'], exp: ['box', 'wavecmp'], calc: ['sonar', 'carecho', 'echo'] },
+  { choice: EC, fill: ['freq', 'med', 'trait', 'ctrl', 'thunder'], exp: ['bottle', 'wavecmp'], calc: ['pipe', 'echo', 'carecho'] }];
+const NAMES = { s1: ['声音的产生与传播', LABS.source], s2: ['声音的特性', LABS.wave], s3: ['声的利用', LABS.use], s4: ['噪声的危害和控制', LABS.quiet] };
+CH.secs = Object.entries(NAMES).map(([id, [name, lab]]) => ({ id, name, lab, lessons: LESS[id], cards: CARDS[id], guide: GUIDES[id], qs: QZ[id] }));
+
+/* 主程序：选节 → 动手 / 看懂 / 练会 / 闯关，章末考试，错题本。内容全部来自 CH */
+const KEY = `czwl-${CH.id}`;
+const S = Object.assign({ lab: {}, read: {}, guide: {}, quiz: {}, wrong: [], best: null, set: 0, exam: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* 无痕模式存不下，照常做题 */ } };
+const QS = {}; CH.secs.forEach(s => s.qs.forEach((q, i) => { q.id = `${s.id}q${i + 1}`; q.sec = s.id; QS[q.id] = q; }));
+CH.exam.sets.forEach((set, a) => set.choice.forEach((q, i) => { q.id = `e${a + 1}q${i + 1}`; QS[q.id] = q; }));
+Object.entries(GEN).forEach(([k, g]) => g.id = k);
+const STEP = [['lab', '动手'], ['read', '看懂'], ['guide', '练会'], ['quiz', '闯关']];
+const doneStep = (id, k) => k === 'lab' ? !!S.lab[id] : k === 'read' ? !!S.read[id] : k === 'guide' ? (S.guide[id] || []).filter(Boolean).length === 3 : CH.secs.find(s => s.id === id).qs.every(q => S.quiz[q.id] === 'ok');
+// mood 不写就按对错来：对了笑，错了吃惊
+const say = (el, html, kind = '', mood = { ok: 'happy', no: 'shock' }[kind] || 'idle') => { el.innerHTML = `${catFace(mood)}<div class="bub ${kind}"><b class="nm">小鲸老师</b>${html}</div>`; bornFace(el); };
+const wrongMood = n => n > 1 ? 'pout' : 'shock';
+const PRAISE = ['对了，思路很清楚。', '正确，这一步抓得很准。', '没错，单位和数都对。', '答对了，继续往前开。', '很稳，这类题你会了。'], praise = () => pick(PRAISE);
+
+/* ---------- 错题本 ---------- */
+const same = (a, b) => a.k === b.k && a.id === b.id && JSON.stringify(a.n) === JSON.stringify(b.n);
+const miss = it => { if (!S.wrong.some(x => same(x, it))) S.wrong.unshift(it); S.wrong = S.wrong.slice(0, 60); save(); count(); };
+const count = () => { const c = $('.cnt'); if (c) c.textContent = S.wrong.length || ''; };
+
+/* 停了一分钟没动静，小鲸老师主动问一句（考试时不打扰） */
+const nudge = (el, talk) => { const row = $('.row', el); let t; const again = () => { clearTimeout(t); t = setTimeout(() => { if (row.isConnected && !talk.innerHTML) say(talk, '<p>想了挺久，不着急。点“给点提示”，我陪你从第一步想起。</p>'); }, 60000); }; ['pointerdown', 'keydown'].forEach(k => el.addEventListener(k, again)); again(); };
+
+/* ---------- 一道选择题 ---------- */
+function runChoice(el, q, end) {
+  const order = shuffle([0, 1, 2, 3]); let tries = 0, h = 0, over = false, peek = false;
+  el.innerHTML = `<div class="two"><div><p class="stem">${q.stem}</p><div class="opts">${order.map((o, i) => `<button class="opt" data-o="${o}"><i>${'ABCD'[i]}</i><span>${q.opts[o]}</span></button>`).join('')}</div>
+    <div class="talk" aria-live="polite"></div><div class="row"><button class="btn hint">给点提示</button><button class="btn sol">看解析</button></div></div>${q.fig ? `<figure>${q.fig()}</figure>` : ''}</div>`;
+  const talk = $('.talk', el), hint = $('.hint', el), letter = o => 'ABCD'[order.indexOf(o)];
+  const close = right => {
+    over = true; $$('.opt', el).forEach(b => { b.disabled = true; if (b.dataset.o === '0') b.classList.add('yes'); });
+    $('.row', el).remove(); const clean = right && tries === 0 && !peek;
+    say(talk, `<p><b>${right ? (clean ? praise() : !tries ? '对了。这次看过提示，过一会儿不看提示再做一次，做对才算真会。' : '改对了。能自己找出问题，比一次蒙对更有用。') : `这题选 ${letter(0)}。`}</b></p><p>${q.sol}</p>`, right ? 'ok' : '', right && !clean ? 'shy' : undefined);
+    if (tries) miss({ k: 'c', id: q.id }); end(clean, right);
+  };
+  $$('.opt', el).forEach(b => b.onclick = () => {
+    if (over) return; const o = +b.dataset.o; if (o === 0) return close(true);
+    tries++; b.disabled = true; b.classList.add('no'); say(talk, `<p>${q.w[o - 1]}</p>`, 'no', wrongMood(tries));
+  });
+  nudge(el, talk);
+  hint.onclick = () => { peek = true; say(talk, `<p>${q.h[h]}</p>`); if (++h >= q.h.length) { h = 0; } };
+  $('.sol', el).onclick = () => { tries++; close(false); };
+}
+
+/* ---------- 一道计算 / 填空题：只填最后答案，不会就要提示 ---------- */
+const workHTML = o => `<div class="work">${o.work.map(w => `<div>${w}</div>`).join('')}</div>`;
+function runGen(el, id, n, end, again) {
+  const g = GEN[id], o = g.make(n); let tries = 0, h = 0, over = false;
+  const hints = o.steps.flatMap(s => [s.say, s.show]);
+  el.innerHTML = `<div class="two"><div><p class="stem">${o.story}</p><div class="fields">${fieldsHTML(o.fields)}</div>
+    <div class="row"><button class="btn go chk">检查答案</button><button class="btn hint">给点提示</button><button class="btn sol">看完整解法</button>${again ? '<button class="btn swap">换一道</button>' : ''}</div>
+    <div class="talk" aria-live="polite"></div><div class="after"></div></div>${o.fig ? `<figure>${o.fig}</figure>` : ''}</div>`;
+  const talk = $('.talk', el), box = $('.fields', el);
+  bindFields(box, () => $$('.fd', box).forEach(d => d.classList.remove('good', 'bad')));
+  const close = right => {
+    over = true; $$('input,.pk', box).forEach(i => i.disabled = true); $('.row', el).remove(); const clean = right && tries === 0 && h < 2;
+    say(talk, `<p><b>${right ? praise() : '看懂每一行，再换一组数自己做一遍。'}</b></p>${o.warn ? `<p>${o.warn}</p>` : ''}`, right ? 'ok' : '', right && !clean ? 'shy' : undefined);
+    $('.after', el).innerHTML = `<h3 style="margin-top:16px">考试这样写</h3>${workHTML(o)}`; if (!right) miss({ k: 'g', id, n }); end(clean, right);
+  };
+  const check = () => {
+    if (over) return; const raw = rawFields(box), res = o.fields.map((f, i) => judge(f, raw[i])), bad = res.findIndex(r => !r.ok);
+    if (res.some(r => r.empty)) return say(talk, `<p>${res.find(r => r.empty).msg}</p>`);
+    $$('.fd', box).forEach((d, i) => { d.classList.toggle('good', res[i].ok); d.classList.toggle('bad', !res[i].ok); });
+    if (bad < 0) return close(true);
+    tries++; say(talk, `<p>${res[bad].msg}</p>${tries > 1 ? '<p>还卡着的话，点“给点提示”，小鲸老师一步一步陪你想。</p>' : ''}`, 'no', wrongMood(tries));
+    if (tries === 2) miss({ k: 'g', id, n });
+  };
+  nudge(el, talk); $('.chk', el).onclick = check; box.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+  $('.hint', el).onclick = () => { say(talk, hints.slice(Math.max(0, h - 1), h + 1).map(x => `<p>${x}</p>`).join('')); h = Math.min(h + 1, hints.length - 1); };
+  $('.sol', el).onclick = () => close(false); if (again) $('.swap', el).onclick = again;
+}
+const fresh = (id, old) => { const b = GEN[id].bank; let n, i = 0; do n = pick(b); while (JSON.stringify(n) === JSON.stringify(old) && ++i < 9); return n; };
+
+/* ---------- 动手：左边实验台，右边一次一个任务 ----------
+   lab = { ask, tasks:[{ t 做什么, tip, fields(b) 要填的空, after 做完说什么 }], end 结论, mount(stage, api) → 实验台 b，b.go(i) 切到第几个任务 }
+   学生操作到位时实验台调用 api.ready()：有空就亮出填空，没有空就算完成 */
+function drawLab(el, sec) {
+  const lab = sec.lab; let i = 0, ready = false, tries = 0;
+  el.innerHTML = `<h2>${lab.name}</h2><p class="sub">${lab.ask}</p><div class="two lab"><figure><div class="stage"></div></figure><div><div class="task"></div><div class="talk" aria-live="polite"></div><div class="row next"></div><div class="stand">${whaleHTML()}<p>先动手试，错了也没关系。</p></div></div></div>`; const pal = bornWhales(el)[0];
+  const task = $('.task', el), talk = $('.talk', el), next = $('.next', el);
+  const pass = () => {
+    ready = 'done'; pal.react('happy', 2.4); const T = lab.tasks[i], last = i === lab.tasks.length - 1;
+    const after = typeof T.after === 'function' ? T.after(b) : T.after;
+    if (last) { S.lab[sec.id] = 1; save(); marks(); }
+    say(talk, `<p>${after}</p>${last ? `<p><b>实验结论：</b>${lab.end}</p>` : ''}`, 'ok');
+    next.innerHTML = last ? '<button class="btn go n">去看懂原理</button><button class="btn re">重做实验</button>' : '<button class="btn go n">下一步</button>';
+    $('.n', next).onclick = () => last ? go(sec.id, 'read') : (i++, show()); if (last) $('.re', next).onclick = () => drawLab(el, sec);
+  };
+  const ask = () => {
+    const T = lab.tasks[i], fs = T.fields(b); tries = 0;
+    $('.fields', task).innerHTML = fieldsHTML(fs) + '<div class="row"><button class="btn go">检查</button></div>'; bindFields($('.fields', task));
+    const chk = () => {
+      const raw = rawFields(task), res = fs.map((f, k) => judge(f.by ? { ...f, ...f.by(raw) } : f, raw[k])); if (res.some(r => r.empty)) return say(talk, `<p>${res.find(r => r.empty).msg}</p>`);
+      $$('.fd', task).forEach((d, k) => { d.classList.toggle('good', res[k].ok); d.classList.toggle('bad', !res[k].ok); });
+      const bad = res.find(r => !r.ok); if (!bad) { $$('.fields input,.fields .pk', task).forEach(x => x.disabled = true); $('.fields .row', task).remove(); return pass(); }
+      tries++; pal.react(wrongMood(tries), 2.2); say(talk, `<p>${bad.msg}</p>${tries > 1 && T.tip ? `<p>${T.tip}</p>` : ''}${tries > 2 ? `<p>这一步的答案是 ${fs.map(fieldAns).join('、')}。对照实验台想一想它是怎么来的，再填进去。</p>` : ''}`, 'no', wrongMood(tries));
+    };
+    $('.fields .btn', task).onclick = chk; $('.fields', task).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); chk(); } };
+  };
+  const api = { ready() { if (ready) return; ready = true; if (lab.tasks[i].fields) ask(); else pass(); }, say: (t, k) => { if (k === 'no') pal.react('shock'); say(talk, `<p>${t}</p>`, k); }, get ready_() { return !!ready; } };
+  const b = lab.mount($('.stage', el), api);
+  const show = () => {
+    ready = false; const T = lab.tasks[i]; talk.innerHTML = next.innerHTML = '';
+    task.innerHTML = `<p class="sub">第 ${i + 1} 步，共 ${lab.tasks.length} 步</p><h3>${T.t}</h3>${T.d ? `<p>${T.d}</p>` : ''}<div class="fields"></div>`; b.go(i); if (T.now) api.ready();
+  };
+  show();
+}
+
+/* ---------- 看懂 ---------- */
+function drawRead(el, sec, at = 0) {
+  const n = sec.lessons.length + 1, L = sec.lessons[at];
+  if (at === n - 1) { S.read[sec.id] = 1; save(); marks(); }
+  el.innerHTML = (L ? `<h2>${L.t}</h2><div class="two"><div class="txt"><p class="life" style="margin-top:0">${L.life}</p>${L.html}<div class="think"><b>想一想：</b>${L.q}<div class="ans"><button class="btn">想好了，看答案</button></div></div></div><figure>${L.fig()}</figure></div>`
+    : `<h2>公式和要点</h2><div class="cards">${sec.cards.map(c => `<div class="card"><h3>${c.t}</h3><div class="f">${c.f}</div><p>${c.d}</p>${c.eg ? `<p class="eg">${c.eg}</p>` : ''}</div>`).join('')}</div>`)
+    + `<div class="row">${at ? '<button class="btn pv">上一页</button>' : ''}<span class="dots">${[...Array(n)].map((_, i) => `<button class="${i === at ? 'on' : ''}" aria-label="第 ${i + 1} 页">${i + 1}</button>`).join('')}</span><button class="btn go nx">${L ? '下一页' : '去练会'}</button></div>`;
+  const to = i => { drawRead(el, sec, i); top_(); };
+  if (L) $('.think .btn', el).onclick = e => { e.target.parentNode.innerHTML = L.a; };
+  $$('.dots button', el).forEach((d, i) => d.onclick = () => to(i)); if (at) $('.pv', el).onclick = () => to(at - 1);
+  $('.nx', el).onclick = () => L ? to(at + 1) : go(sec.id, 'guide');
+}
+
+/* ---------- 练会：三关 ---------- */
+const LV = ['热身', '加把劲', '小挑战'];
+function drawGuide(el, sec, lv) {
+  const G = S.guide[sec.id] ||= [0, 0, 0]; if (lv === undefined) { lv = G.findIndex(x => !x); if (lv < 0) lv = 0; }
+  el.innerHTML = `<h2>手把手做题</h2><p class="sub">自己算，填最后的答案。做对一题过一关，不会就点提示，小鲸老师陪你一步步想。</p><div class="lv">${LV.map((t, i) => `<button class="${i === lv ? 'on' : ''}" ${i && !G[i - 1] && !G[i] ? 'disabled' : ''}>${t}${G[i] ? ' ✓' : ''}</button>`).join('')}</div><div class="one"></div><div class="row nxt"></div>`;
+  $$('.lv button', el).forEach((b, i) => b.onclick = () => drawGuide(el, sec, i));
+  const types = sec.guide[lv]; let ti = Math.random() * types.length | 0, n;
+  const play = () => {
+    const id = types[ti++ % types.length]; n = fresh(id, n); $('.nxt', el).innerHTML = '';
+    runGen($('.one', el), id, n, (clean, right) => {
+      if (right) { G[lv] = 1; save(); marks(); $$('.lv button', el).forEach((b, i) => { b.textContent = LV[i] + (G[i] ? ' ✓' : ''); if (i && G[i - 1]) b.disabled = false; }); }
+      const w = $('.nxt', el); w.innerHTML = `${right ? `<button class="btn go n">${lv < 2 ? '进下一关' : '去闯关'}</button>` : ''}<button class="btn ${right ? '' : 'go'} m">${right ? '再练一道' : '换个数再做一道'}</button>`;
+      if (right) $('.n', w).onclick = () => { lv < 2 ? drawGuide(el, sec, lv + 1) : go(sec.id, 'quiz'); top_(); }; $('.m', w).onclick = () => { play(); top_(); };
+    }, play);
+  };
+  play();
+}
+
+/* ---------- 闯关：答对一题，车往终点开一段 ---------- */
+function drawQuiz(el, sec) {
+  const left = sec.qs.filter(q => S.quiz[q.id] !== 'ok'), n = sec.qs.length, okN = () => sec.qs.filter(q => S.quiz[q.id] === 'ok').length;
+  el.innerHTML = `<h2>闯关题</h2><div class="road" role="img" aria-label="闯关进度">${CH.runner}</div><div class="one"></div><div class="row nxt"></div>`;
+  const place = () => $('.road svg', el).style.left = `calc((100% - 76px) * ${okN() / n})`; place();
+  if (!left.length) {
+    $('.one', el).innerHTML = `<h3>${n} 道题都到终点了。</h3><p>想再练手感，可以重新做一遍。这一节的闯关进度会从头算。</p>`;
+    $('.nxt', el).innerHTML = '<button class="btn go a">重新做一遍</button><button class="btn b">去下一节</button>';
+    $('.a', el).onclick = () => { sec.qs.forEach(q => delete S.quiz[q.id]); save(); marks(); drawQuiz(el, sec); };
+    const k = CH.secs.indexOf(sec) + 1; $('.b', el).textContent = k < CH.secs.length ? '去下一节' : '去章末考试'; $('.b', el).onclick = () => k < CH.secs.length ? go(CH.secs[k].id, 'lab') : go('exam'); return;
+  }
+  const q = left.find(q => !S.quiz[q.id]) || left[0];
+  const h = document.createElement('p'); h.className = 'sub'; h.textContent = `第 ${sec.qs.indexOf(q) + 1} 题，共 ${n} 题 · ${['基础', '中档', '提高'][q.lv - 1]}`; $('.one', el).before(h);
+  runChoice($('.one', el), q, clean => {
+    S.quiz[q.id] = clean ? 'ok' : 'redo'; save(); marks(); place();
+    $('.nxt', el).innerHTML = `<button class="btn go">${okN() === n ? '到终点了' : '下一题'}</button>${clean ? '' : '<span class="sub">这题先记着，后面会再遇到它。</span>'}`; $('.nxt .btn', el).onclick = () => { drawQuiz(el, sec); top_(); };
+  });
+}
+
+/* ---------- 章末考试：20 题 100 分，三套轮换，数字每次都换 ---------- */
+const itemsOf = X => { const set = CH.exam.sets[X.set]; return set.choice.map((q, i) => ({ q, p: 4, kind: '选择', order: X.order[i] })).concat(X.gen.map((g, i) => ({ g, o: GEN[g[0]].make(g[1]), p: i < 5 ? 4 : i < 7 ? 8 : 8, kind: i < 5 ? '填空' : i < 7 ? '实验' : '计算' }))); };
+function newExam() {
+  const k = S.set % CH.exam.sets.length, set = CH.exam.sets[k]; S.set++;
+  S.exam = { set: k, order: set.choice.map(() => shuffle([0, 1, 2, 3])), gen: [...set.fill, ...set.exp, ...set.calc].map(id => [id, pick(GEN[id].bank)]), ans: Array(20).fill(null), at: 0, done: false }; save();
+}
+function mark(it, a) {
+  if (it.q) return a === 0 ? it.p : 0;
+  if (!a) return 0; const ok = it.o.fields.filter((f, i) => judge(f, a[i]).ok).length; return Math.round(it.p * ok / it.o.fields.length);
+}
+function drawExam(el) {
+  const X = S.exam;
+  if (!X) { el.innerHTML = `<div class="two" style="margin-top:28px"><div class="txt"><h2>章末考试</h2><p>20 题，满分 100：选择 10 题 40 分，填空 5 题 20 分，实验 2 题 16 分，计算 3 题 24 分。</p><p>交卷前不提示、不判对错，不会的可以先跳过。中途离开，答案会留着。</p>${S.best !== null ? `<p>最好成绩：<b>${S.best} 分</b></p>` : ''}<div class="row"><button class="btn hot">开始考试</button></div></div><div class="stand">${whaleHTML()}<p>先把会的拿稳，再回头啃难的。</p></div></div>`; $('.btn', el).onclick = () => { newExam(); drawExam(el); top_(); }; bornWhales(el); return; }
+  const its = itemsOf(X); if (X.done) return examDone(el, X, its);
+  const i = X.at, it = its[i], full = a => a !== null && (typeof a === 'number' || a.some(x => x.replace(/\|/g, ''))), whole = a => full(a) && (typeof a === 'number' || a.every(x => x.split('|').every(Boolean))), did = X.ans.filter(whole).length;
+  el.innerHTML = `<h2 style="margin-top:22px">章末考试</h2><div class="nos">${its.map((_, k) => `<button class="${whole(X.ans[k]) ? 'did ' : ''}${k === i ? 'on' : ''}" aria-label="第 ${k + 1} 题">${k + 1}</button>`).join('')}</div>
+    <p class="sub">${it.kind}题 · ${it.p} 分</p><div class="two"><div><p class="stem">${i + 1}. ${it.q ? it.q.stem : it.o.story}</p>${it.q ? `<div class="opts">${it.order.map((o, k) => `<button class="opt ${X.ans[i] === o ? 'sel' : ''}" data-o="${o}"><i>${'ABCD'[k]}</i><span>${it.q.opts[o]}</span></button>`).join('')}</div>` : `<div class="fields">${fieldsHTML(it.o.fields)}</div>`}
+    <div class="row"><button class="btn pv" ${i ? '' : 'disabled'}>上一题</button><button class="btn go nx">${i < 19 ? '下一题' : '交卷'}</button>${i < 19 && did > 14 ? '<button class="btn sub_">交卷</button>' : ''}</div><div class="talk"></div></div>${it.q?.fig || it.o?.fig ? `<figure>${it.q ? it.q.fig() : it.o.fig}</figure>` : ''}</div>`;
+  const to = k => { X.at = k; save(); drawExam(el); top_(); }, box = $('.fields', el);
+  if (box) { putFields(box, X.ans[i]); bindFields(box, () => { X.ans[i] = rawFields(box); save(); }); }
+  $$('.opt', el).forEach(b => b.onclick = () => { X.ans[i] = +b.dataset.o; save(); $$('.opt', el).forEach(x => x.classList.toggle('sel', x === b)); $$('.nos button', el)[i].classList.add('did'); });
+  $$('.nos button', el).forEach((b, k) => b.onclick = () => to(k)); $('.pv', el).onclick = () => to(i - 1);
+  let sure = false; const hand = () => { const left = X.ans.filter(a => !whole(a)).length; if (left && !sure) { sure = true; return say($('.talk', el), `<p>还有 ${left} 题没做完。确定不做了，就再点一次“交卷”。</p>`, 'no'); }
+    X.done = true; X.score = its.reduce((s, it, k) => s + mark(it, X.ans[k]), 0); X.old = S.best; its.forEach((it, k) => { if (full(X.ans[k]) && mark(it, X.ans[k]) < it.p) miss(it.q ? { k: 'c', id: it.q.id } : { k: 'g', id: it.g[0], n: it.g[1] }); });
+    if (S.best === null || X.score > S.best) S.best = X.score; save(); marks(); drawExam(el); top_(); if (X.score === 100 || X.old !== null && X.score > X.old) party(X.score === 100); };
+  $('.nx', el).onclick = () => i < 19 ? to(i + 1) : hand(); const sb = $('.sub_', el); if (sb) sb.onclick = hand;
+}
+function party(all) {
+  if (calm) return; const d = document.createElement('div'); d.className = 'party';
+  d.innerHTML = [...Array(all ? 6 : 2)].map((_, i) => `<div class="lane" style="top:${all ? 2 + i * 16 : 20 + i * 34}%;animation-delay:${i * .28}s">${CH.runner}<div class="wh" data-act="run"><i></i><i></i></div></div>`).join('');
+  document.body.append(d); bornWhales(d); setTimeout(() => d.remove(), all ? 5200 : 3800);
+}
+function examDone(el, X, its) {
+  const pts = its.map((it, k) => mark(it, X.ans[k])), s = X.score, up = X.old !== null && s > X.old, kinds = ['选择', '填空', '实验', '计算'];
+  el.innerHTML = `<div class="two" style="margin-top:26px"><div><div class="score">${s}<small> 分</small></div><p class="stem" style="margin-top:10px">${s === 100 ? '满分！全章一处漏洞都没有。' : up ? `比之前最好的 ${X.old} 分又高了，进步是实打实的。` : s >= 80 ? '基础很扎实，剩下几处补上就更稳。' : s >= 60 ? '主要的都会了，先把错题一道道弄懂，再考一次。' : '先别急着再考。错题里藏着最该补的地方，从第一道开始。'}</p>
+    <div class="bars">${kinds.map(k => { const own = its.map((it, i) => [it, pts[i]]).filter(x => x[0].kind === k), a = own.reduce((t, x) => t + x[1], 0), b = own.reduce((t, x) => t + x[0].p, 0); return `<div><span>${k}题</span><i style="--p:${a / b * 100}%"></i><span>${a} / ${b}</span></div>`; }).join('')}</div>
+    <div class="row">${S.wrong.length ? '<button class="btn go w">一道一道看错题</button>' : ''}<button class="btn a">换一套再考</button></div></div>
+    <div><h3>点题号看答案</h3><div class="nos">${pts.map((p, k) => `<button class="${p === its[k].p ? 'r' : 'x'}" aria-label="第 ${k + 1} 题，${p} 分">${k + 1}</button>`).join('')}</div><div class="look"><div class="stand">${whaleHTML()}<div class="face">${catFace(s >= 60 ? 'happy' : 'cry')}<p>${s >= 80 ? '这一章你拿下了。' : '错的题，我陪你一道一道弄懂。'}</p></div></div></div></div></div>`; bornFace($('.look', el)); const w0 = bornWhales(el)[0]; w0.react(s >= 60 ? 'happy' : 'cry', s >= 60 ? 3 : 4);
+  $$('.nos button', el).forEach((b, k) => b.onclick = () => { const it = its[k], a = X.ans[k]; $$('.nos button', el).forEach(x => x.classList.toggle('on', x === b));
+    $('.look', el).innerHTML = `<p class="stem">${k + 1}. ${it.q ? it.q.stem : it.o.story}</p>${it.q?.fig ? it.q.fig() : it.o?.fig || ''}<p style="margin-top:10px">你的答案：${it.q ? (a === null ? '没做' : it.q.opts[a]) : it.o.fields.map((f, i) => { const r = a?.[i]; return !r || !r.replace(/\|/g, '') ? '没填' : f.opts ? f.opts[+r] : f.sci ? r.replace('|', '×10^') : r.replace(/[<>&]/g, ''); }).join('；')}（${pts[k]} / ${it.p} 分）</p><p><b>正确答案：${it.q ? it.q.opts[0] : it.o.fields.map(fieldAns).join('；')}</b></p>${it.q ? `<p>${it.q.sol}</p>` : workHTML(it.o)}`; });
+  const w = $('.w', el); if (w) w.onclick = () => go('wrong'); $('.a', el).onclick = () => { newExam(); drawExam(el); top_(); };
+}
+
+/* ---------- 错题本 ---------- */
+function drawWrong(el) {
+  el.innerHTML = `<h2 style="margin-top:26px">错题本</h2>`;
+  if (!S.wrong.length) { el.innerHTML += '<p class="sub">现在是空的。做错的题会自动到这里，重新做对就移走。</p><div class="stand">' + whaleHTML() + '<p>一道都没欠着，真清爽。</p></div>'; bornWhales(el); return; }
+  el.innerHTML += `<p class="sub">还有 ${S.wrong.length} 道。不看解析、一次做对，就从这里移走。</p><div class="one"></div><div class="row nxt"></div>`;
+  const it = S.wrong[0], end = clean => {
+    S.wrong = S.wrong.filter(x => !same(x, it)); if (!clean) S.wrong.push(it); else if (it.k === 'c' && S.quiz[it.id]) S.quiz[it.id] = 'ok'; save(); count();
+    $('.nxt', el).innerHTML = `<button class="btn go">${S.wrong.length ? '下一道' : '清空了，看看'}</button>`; $('.nxt .btn', el).onclick = () => { drawWrong(el); top_(); };
+  };
+  if (it.k === 'c' && QS[it.id]) runChoice($('.one', el), QS[it.id], end); else if (GEN[it.id]) runGen($('.one', el), it.id, it.n, end); else { S.wrong.shift(); save(); drawWrong(el); }
+}
+
+/* ---------- 页面框架 ---------- */
+let cur = ['', ''];
+const go = (a, b) => { location.hash = b ? `${a}-${b}` : a; };
+const top_ = () => { const y = $('#nav').getBoundingClientRect().top + scrollY - 54; if (scrollY > y) scrollTo(0, y); };
+function marks() {
+  count(); { const k = [...CH.secs.map(s => s.id), 'exam'].indexOf(cur[0]), t = $('.rail svg'); if (t && k >= 0) t.style.left = `min(calc((100% + 10px) / 5 * ${k} + 4px), calc(100% - ${t.clientWidth || 112}px))`; } $$('.secs button').forEach(b => { b.classList.toggle('on', b.dataset.s === cur[0]); const p = $('.pips', b); if (p) p.innerHTML = STEP.map(([k, t]) => `<i class="${doneStep(b.dataset.s, k) ? 'y' : ''}" title="${t}">★</i>`).join(''); else $('.best', b).textContent = S.best === null ? '20 题 · 100 分' : `最好 ${S.best} 分`; });
+  $$('.steps button').forEach(b => { b.classList.toggle('on', b.dataset.k === cur[1]); b.classList.toggle('y', doneStep(cur[0], b.dataset.k)); });
+}
+function route(first) {
+  let [a, b] = location.hash.slice(1).split('-'); const sec = CH.secs.find(s => s.id === a); if (!sec && !['exam', 'wrong'].includes(a)) { history.replaceState(null, '', '#s1-lab'); return route(first); }
+  if (sec && !STEP.some(x => x[0] === b)) b = 'lab'; cur = [a, b]; document.body.dataset.s = a; const m = $('#main');
+  m.innerHTML = (sec ? `<div class="steps">${STEP.map(([k, t]) => `<button data-k="${k}"><span>${{ lab: '🧪', read: '💡', guide: '✍️', quiz: '🏁' }[k]}</span>${t}</button>`).join('')}</div>` : '') + `<div id="box" data-k="${b || a}"></div>`; const box = $('#box');
+  $$('.steps button').forEach(x => x.onclick = () => go(a, x.dataset.k)); marks();
+  sec ? { lab: drawLab, read: drawRead, guide: drawGuide, quiz: drawQuiz }[b](box, sec) : a === 'exam' ? drawExam(box) : drawWrong(box); if (!first) top_();
+}
+$('#nav').insertAdjacentHTML('beforebegin', `<div class="rail">${CH.runner}</div>`);
+$('#nav').innerHTML = CH.secs.map((s, i) => `<button data-s="${s.id}"><i class="ic">${CH.icons[i]}</i><b>${i + 1} ${s.name}</b><span class="pips"></span></button>`).join('') + '<button data-s="exam" class="ex"><i class="ic">📝</i><b>章末考试</b><span class="best"></span></button>';
+$$('.secs button').forEach(b => b.onclick = () => b.dataset.s === 'exam' ? go('exam') : go(b.dataset.s, STEP.find(([k]) => !doneStep(b.dataset.s, k))?.[0] || 'lab'));
+$('#wrongBtn').onclick = () => go('wrong');
+{ let sure; const r = $('#reset'); r.onclick = () => { if (!sure) { sure = 1; r.textContent = '再点一次，清空这一章的全部记录'; setTimeout(() => { sure = 0; r.textContent = '清空本章记录'; }, 4000); return; } localStorage.removeItem(KEY); location.hash = ''; location.reload(); }; }
+CH.hero($('.scene-box'), $('.sw .wrap')); bornWhales($('.hero')); addEventListener('hashchange', () => route()); route(true);
+
+</script>
+</body>
+</html>
